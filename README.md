@@ -77,7 +77,7 @@ The page is built from the files in [`src/`](src/) with `python3 tools/build.py`
 See [`CITATION.cff`](CITATION.cff) or use:
 
 > Youssef S, Harb H. *Post-Deployment AI Lab: an interactive bilingual laboratory on monitoring medical AI after
-> deployment.* Version 1.0.0, 2026. https://github.com/shakib-svg/post-deployment-ai-lab
+> deployment.* Version 1.0.1, 2026. https://github.com/shakib-svg/post-deployment-ai-lab
 
 ## Licence
 

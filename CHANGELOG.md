@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1 — 30 December 2026
+
+- Archive metadata for Zenodo (`.zenodo.json`), so that each release receives a DOI. No change to the
+  content or behaviour of the lab.
+
 ## 1.0.0 — 30 December 2026
 
 First public release.

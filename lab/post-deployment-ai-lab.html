@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Post-Deployment AI Lab, version 1.0.0
+  Post-Deployment AI Lab, version 1.0.1
   Copyright (c) 2026 Shakib Youssef. Code: MIT License. Text and figures: CC BY 4.0.
   One self-contained file: no external resources, no network requests, works offline.
   Source: https://github.com/shakib-svg/post-deployment-ai-lab
@@ -605,7 +605,7 @@ dialog.about h2 { margin-top: 0; }
 (function (G) {
   'use strict';
   const C = G.PDLCore, Plot = G.PDLPlot;
-  const LAB = { stations: [], refs: {}, lang: 'en', mode: 'learn', cur: 0, version: '1.0.0', sync: false };
+  const LAB = { stations: [], refs: {}, lang: 'en', mode: 'learn', cur: 0, version: '1.0.1', sync: false };
   const T = (o) => (o == null ? '' : typeof o === 'string' ? o : (o[LAB.lang] !== undefined ? o[LAB.lang] : o.en));
   const fr = () => LAB.lang === 'fr';
   const num = (x, d) => { if (x === null || x === undefined || !isFinite(x)) return '–'; const s = (+x).toFixed(d === undefined ? 2 : d); return fr() ? s.replace('.', ',').replace('-', '−') : s.replace('-', '−'); };

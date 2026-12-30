@@ -1,9 +1,9 @@
 {
  "browser": "chromium",
- "version": "1.0.0",
+ "version": "1.0.1",
  "checks": 313,
  "criteria": 34,
  "reached": 34,
  "problems": [],
- "seconds": 39
+ "seconds": 42
 }
