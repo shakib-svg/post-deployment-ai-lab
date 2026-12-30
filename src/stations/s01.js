@@ -52,7 +52,7 @@
         }
         if (v.monitor) st.months.forEach((m) => { if (m.alarm) P.text(m.k, 96, '▲', { color: P.constructor.color(2), bold: true }); });
         if (v.monitor) P.text(0.8, 96, H.fr() ? 'alarme KS' : 'KS alarm', { align: 'left', color: P.constructor.color(2) });
-        P.legend('left');
+        P.legend('left', 0.4);
       } },
       { aspect: 0.62, alt: L('Score distributions', 'Distributions des scores'), draw(P, st, v, H) {
         const xs = []; for (let x = -10; x <= 6; x += 0.05) xs.push(x);

@@ -7,7 +7,9 @@ Free, bilingual (English / French), one self-contained HTML file that runs offli
 
 **[Open the lab](https://shakib-svg.github.io/post-deployment-ai-lab/lab/post-deployment-ai-lab.html?lang=en)** · **[Ouvrir le labo (FR)](https://shakib-svg.github.io/post-deployment-ai-lab/lab/post-deployment-ai-lab.html?lang=fr)** · [Project page](https://shakib-svg.github.io/post-deployment-ai-lab/)
 
-![Station 1: after a scanner change, sensitivity falls by about 15 points while the share of flagged studies stays the same](assets/preview.png)
+![Station 1: after a scanner change, sensitivity (orange) falls by about 15 points while the share of flagged studies (blue) stays the same](films/silent-failure_en.gif)
+
+*Station 1: the new scanner lowers contrast. Sensitivity (orange) falls by about 15 points, yet the share of flagged studies (blue) barely moves.*
 
 By **Shakib Youssef**, Eng. (Univ Brest, LaTIM, INSERM UMR 1101) with **Hussein Harb**, PhD (University of California, Davis).
 
@@ -17,6 +19,24 @@ Teaching on medical AI usually stops at the acceptance test. After deployment, m
 patients and new clinical pathways, and the evidence about their performance arrives late and biased.
 Post-market monitoring is now required for AI medical devices, but few people get to try it. This lab lets
 students in medical physics, radiology, biomedical engineering and health data science experiment with it.
+
+## In action
+
+<table>
+<tr>
+<td width="33%"><img src="films/late-labels_en.gif" alt="Station 4: as months pass, the measured sensitivity, specificity and PPV catch up with the truth"></td>
+<td width="33%"><img src="films/feedback-loop_en.gif" alt="Station 7: as more alerts are acted upon, the observed AUC falls although the model is unchanged"></td>
+<td width="33%"><img src="films/cusum-threshold_en.gif" alt="Station 8: raising the CUSUM threshold removes false alarms but delays detection"></td>
+</tr>
+<tr>
+<td><b>Labels that arrive late.</b> As the months pass, diagnoses are confirmed and what can be measured catches up with the truth.</td>
+<td><b>A model that changes its own data.</b> The more alerts lead to treatment, the worse the unchanged model looks.</td>
+<td><b>Fast but quiet alarms.</b> A higher CUSUM threshold removes false alarms, at the price of a later detection.</td>
+</tr>
+</table>
+
+The animations are recorded from the lab itself with [`tools/record_films.cjs`](tools/record_films.cjs) and
+[`tools/make_films.py`](tools/make_films.py); French versions are in [`films/`](films/).
 
 ## The ten stations
 
@@ -94,6 +114,11 @@ This DOI always points to the latest version.
 
 Code: [MIT License](LICENSE). Text, figures and teaching content: [CC BY 4.0](LICENSE-CONTENT.md).
 You may reuse and adapt the lab, including in paid courses, as long as you credit the authors.
+The embedded fonts (IBM Plex Serif and Mono, Atkinson Hyperlegible Next) are under the
+[SIL Open Font License 1.1](LICENSE-FONTS.txt).
+
+The visual design follows [AI Labs](https://github.com/harbhussein/ai-labs) by Hussein Harb, PhD, and is used
+here with his permission.
 
 **For teaching only.** The models are deliberately small and synthetic. This is not a medical device and
 nothing here is legal or regulatory advice; check current regulations with your regulatory affairs team.
