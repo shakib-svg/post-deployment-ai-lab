@@ -4,6 +4,14 @@ type: software
 title: "Post-Deployment AI Lab: an interactive bilingual laboratory on monitoring medical AI after deployment"
 version: "1.0.1"
 date-released: "2026-12-30"
+doi: "10.5281/zenodo.25796594"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25796594"
+    description: "All versions (always resolves to the latest)"
+  - type: doi
+    value: "10.5281/zenodo.25796595"
+    description: "Version 1.0.1"
 authors:
   - family-names: "Youssef"
     given-names: "Shakib"

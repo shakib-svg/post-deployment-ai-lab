@@ -1,5 +1,7 @@
 # Post-Deployment AI Lab
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25796594.svg)](https://doi.org/10.5281/zenodo.25796594) [![checks](https://github.com/shakib-svg/post-deployment-ai-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/shakib-svg/post-deployment-ai-lab/actions/workflows/ci.yml)
+
 **What happens to a medical AI model after it goes live, in ten interactive stations.**
 Free, bilingual (English / French), one self-contained HTML file that runs offline in any modern browser.
 
@@ -77,7 +79,9 @@ The page is built from the files in [`src/`](src/) with `python3 tools/build.py`
 See [`CITATION.cff`](CITATION.cff) or use:
 
 > Youssef S, Harb H. *Post-Deployment AI Lab: an interactive bilingual laboratory on monitoring medical AI after
-> deployment.* Version 1.0.1, 2026. https://github.com/shakib-svg/post-deployment-ai-lab
+> deployment.* Version 1.0.1, 2026. Zenodo. https://doi.org/10.5281/zenodo.25796594
+
+This DOI always points to the latest version; version 1.0.1 alone is https://doi.org/10.5281/zenodo.25796595.
 
 ## Licence
 
