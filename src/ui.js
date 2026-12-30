@@ -85,7 +85,7 @@
     document.querySelectorAll('.lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.l === LAB.lang)));
     $('#theme').textContent = U('themeShort'); $('#theme').title = U('theme');
     $('#aboutBtn').textContent = U('about');
-    $('#foot').innerHTML = `<span>${U('by')} <b>Shakib Youssef</b>, ${fr() ? 'Ing.' : 'Eng.'} ${U('with')} Hussein Harb, PhD</span><span>v${LAB.version} · ${fr() ? 'Code MIT, contenu CC BY 4.0' : 'Code MIT, content CC BY 4.0'}</span><span class="edu">${U('edu')}</span>`;
+    $('#foot').innerHTML = `<span>${U('by')} <b>Shakib Youssef</b>, ${fr() ? 'Ing.' : 'Eng.'} ${U('with')} <b>Hussein Harb</b>, PhD</span><span>v${LAB.version} · ${fr() ? 'Code MIT, contenu CC BY 4.0' : 'Code MIT, content CC BY 4.0'}</span><span class="edu">${U('edu')}</span>`;
     document.title = fr() ? 'Labo de l’IA après la mise en service' : 'Post-Deployment AI Lab';
   }
   function nav() {
