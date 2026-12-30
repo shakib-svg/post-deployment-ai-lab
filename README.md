@@ -81,7 +81,7 @@ See [`CITATION.cff`](CITATION.cff) or use:
 > Youssef S, Harb H. *Post-Deployment AI Lab: an interactive bilingual laboratory on monitoring medical AI after
 > deployment.* Version 1.0.2, 2026. Zenodo. https://doi.org/10.5281/zenodo.25796594
 
-This DOI always points to the latest version; version 1.0.1 alone is https://doi.org/10.5281/zenodo.25796595.
+This DOI always points to the latest version; version 1.0.2 alone is https://doi.org/10.5281/zenodo.25797277.
 
 ## Licence
 
