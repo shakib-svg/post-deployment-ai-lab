@@ -1,9 +1,9 @@
 /* Post-Deployment AI Lab: interface engine (stations, modes, languages, progress).
-   Copyright (c) 2026 Shakib Youssef. MIT License. */
+   Copyright (c) 2026 Shakib Youssef. CC BY-NC 4.0. */
 (function (G) {
   'use strict';
   const C = G.PDLCore, Plot = G.PDLPlot;
-  const LAB = { stations: [], refs: {}, lang: 'en', mode: 'learn', cur: 0, version: '1.1.0', sync: false };
+  const LAB = { stations: [], refs: {}, lang: 'en', mode: 'learn', cur: 0, version: '1.1.1', sync: false };
   const T = (o) => (o == null ? '' : typeof o === 'string' ? o : (o[LAB.lang] !== undefined ? o[LAB.lang] : o.en));
   const fr = () => LAB.lang === 'fr';
   const num = (x, d) => { if (x === null || x === undefined || !isFinite(x)) return '–'; const s = (+x).toFixed(d === undefined ? 2 : d); return fr() ? s.replace('.', ',').replace('-', '−') : s.replace('-', '−'); };
@@ -85,7 +85,7 @@
     document.querySelectorAll('.lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.l === LAB.lang)));
     $('#theme').textContent = U('themeShort'); $('#theme').title = U('theme');
     $('#aboutBtn').textContent = U('about');
-    $('#foot').innerHTML = `<span>${U('by')} <b>Shakib Youssef</b>, ${fr() ? 'Ing.' : 'Eng.'} ${U('with')} <b>Hussein Harb</b>, PhD</span><span>v${LAB.version} · ${fr() ? 'Code MIT, contenu CC BY 4.0' : 'Code MIT, content CC BY 4.0'}</span><span class="edu">${U('edu')}</span>`;
+    $('#foot').innerHTML = `<span>${U('by')} <b>Shakib Youssef</b>, ${fr() ? 'Ing.' : 'Eng.'} ${U('with')} <b>Hussein Harb</b>, PhD</span><span>v${LAB.version} · CC BY-NC 4.0</span><span class="edu">${U('edu')}</span>`;
     document.title = fr() ? 'Labo de l’IA après la mise en service' : 'Post-Deployment AI Lab';
   }
   function nav() {

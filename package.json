@@ -1,9 +1,9 @@
 {
   "name": "post-deployment-ai-lab",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "description": "Verification scripts for the Post-Deployment AI Lab",
-  "license": "MIT",
+  "license": "CC-BY-NC-4.0",
   "author": "Shakib Youssef",
   "scripts": {
     "build": "python3 tools/build.py",

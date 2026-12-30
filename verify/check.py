@@ -2,7 +2,7 @@
 
 Usage: python verify/check.py verify/results/export_chromium.json
 Every comparison has a tolerance chosen before looking at the result; the script prints
-each one, the largest difference, and whether it passed. Copyright (c) 2026 Shakib Youssef. MIT License.
+each one, the largest difference, and whether it passed. Copyright (c) 2026 Shakib Youssef. CC BY-NC 4.0.
 """
 import json
 import sys

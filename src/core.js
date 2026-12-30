@@ -1,5 +1,5 @@
 /* Post-Deployment AI Lab: numerical core.
-   Copyright (c) 2026 Shakib Youssef. MIT License (see LICENSE).
+   Copyright (c) 2026 Shakib Youssef. CC BY-NC 4.0 (see LICENSE).
    Pure functions only: no DOM, no network. Every station builds on these. */
 (function (G) {
   'use strict';

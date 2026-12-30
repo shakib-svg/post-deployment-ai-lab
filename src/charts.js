@@ -1,5 +1,5 @@
 /* Post-Deployment AI Lab: small canvas plotting helper.
-   Copyright (c) 2026 Shakib Youssef. MIT License. */
+   Copyright (c) 2026 Shakib Youssef. CC BY-NC 4.0. */
 (function (G) {
   'use strict';
   function css(name) { return getComputedStyle(document.querySelector('.chart') || document.documentElement).getPropertyValue(name).trim() || '#888'; }

@@ -12,4 +12,4 @@ Corrections and suggestions are welcome, especially from teachers who use the la
   independent recomputation in `verify/check.py`, targeted settings in `verify/lib.cjs` that meet every success
   criterion, and peer-reviewed references with DOIs.
 
-By contributing you agree that your code is released under the MIT License and your text under CC BY 4.0.
+By contributing you agree that your contribution is released under CC BY-NC 4.0.

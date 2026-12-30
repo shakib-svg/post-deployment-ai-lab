@@ -1,7 +1,7 @@
 """Check that every DOI in the lab resolves and that its registered title and year match the citation.
 
 Usage: python verify/check_refs.py   (needs network access; uses the public Crossref and DataCite APIs)
-Copyright (c) 2026 Shakib Youssef. MIT License.
+Copyright (c) 2026 Shakib Youssef. CC BY-NC 4.0.
 """
 import json
 import re

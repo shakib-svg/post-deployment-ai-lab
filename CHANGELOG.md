@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.1 — 30 December 2026
+
+- Licence changed to CC BY-NC 4.0 for the whole lab (code and content). Earlier versions keep their
+  MIT and CC BY 4.0 licences.
+- The home page no longer links to the source code and the DOI.
+
 ## 1.1.0 — 30 December 2026
 
 - New look: IBM Plex Serif and Mono, a top strip

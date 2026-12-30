@@ -1,5 +1,5 @@
 /* Post-Deployment AI Lab: references. Every DOI below was checked against Crossref or DataCite
-   (verify/check_refs.py repeats the check). Copyright (c) 2026 Shakib Youssef. MIT License. */
+   (verify/check_refs.py repeats the check). Copyright (c) 2026 Shakib Youssef. CC BY-NC 4.0. */
 (function (G) {
   'use strict';
   const R = (k, text, doi, url, urlText) => G.LAB.ref(k, { text, doi, url, urlText });

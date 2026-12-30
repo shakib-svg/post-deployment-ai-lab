@@ -1,7 +1,7 @@
 {
   "upload_type": "software",
   "title": "Post-Deployment AI Lab: an interactive bilingual laboratory on monitoring medical AI after deployment",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "<p>A free, bilingual (English/French) set of ten interactive browser-based stations on what happens to a medical AI model after deployment: silent failure after a scanner change, drift detection without labels, label-free accuracy estimation, delayed and biased labels, prevalence change, hidden subgroups, feedback loops, CUSUM alarm rules, model updating by closed testing, and change control.</p><p>One self-contained HTML file that runs offline. Every number is exact or independently recomputed with SciPy and scikit-learn; the interface and recomputation tests pass in Chromium, Firefox and WebKit.</p><p>Live lab: https://shakib-svg.github.io/post-deployment-ai-lab/</p>",
   "creators": [
     {
@@ -15,7 +15,7 @@
       "orcid": "0009-0004-9615-6831"
     }
   ],
-  "license": "MIT",
+  "license": "cc-by-nc-4.0",
   "access_right": "open",
   "keywords": [
     "medical AI",
@@ -30,5 +30,5 @@
     "interactive simulation"
   ],
   "language": "eng",
-  "notes": "Code under the MIT License; text, figures and teaching content under CC BY 4.0 (see LICENSE-CONTENT.md). For teaching only: not a medical device and not legal or regulatory advice."
+  "notes": "Licensed under CC BY-NC 4.0 (see LICENSE). For teaching only: not a medical device and not legal or regulatory advice."
 }

@@ -1,5 +1,5 @@
 // Export the numbers shown by the running lab, for an independent recomputation by check.py.
-// Usage: BR=chromium|firefox|webkit node verify/export.cjs   Copyright (c) 2026 Shakib Youssef. MIT License.
+// Usage: BR=chromium|firefox|webkit node verify/export.cjs   Copyright (c) 2026 Shakib Youssef. CC BY-NC 4.0.
 'use strict';
 const fs = require('fs');
 const path = require('path');

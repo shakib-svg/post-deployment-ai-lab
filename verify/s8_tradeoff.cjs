@@ -1,7 +1,7 @@
 // Station 8: false alarms per year and median detection delay of the CUSUM for a grid of thresholds h,
 // against the weekly p-chart, using the laboratory's own simulation (1000 years per point).
 // Usage: node verify/s8_tradeoff.cjs   (writes verify/results/s8_tradeoff.json)
-// Copyright (c) 2026 Shakib Youssef. MIT License.
+// Copyright (c) 2026 Shakib Youssef. CC BY-NC 4.0.
 'use strict';
 const fs = require('fs');
 const path = require('path');

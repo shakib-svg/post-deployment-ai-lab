@@ -106,14 +106,13 @@ The page is built from the files in [`src/`](src/) with `python3 tools/build.py`
 See [`CITATION.cff`](CITATION.cff) or use:
 
 > Youssef S, Harb H. *Post-Deployment AI Lab: an interactive bilingual laboratory on monitoring medical AI after
-> deployment.* Version 1.1.0, 2026. Zenodo. https://doi.org/10.5281/zenodo.25796594
+> deployment.* Version 1.1.1, 2026. Zenodo. https://doi.org/10.5281/zenodo.25796594
 
 This DOI always points to the latest version.
 
 ## Licence
 
-Code: [MIT License](LICENSE). Text, figures and teaching content: [CC BY 4.0](LICENSE-CONTENT.md).
-You may reuse and adapt the lab, including in paid courses, as long as you credit the authors.
+You may share and adapt the lab for non-commercial use, with credit ([CC BY-NC 4.0](LICENSE)).
 The embedded fonts (IBM Plex Serif and Mono, Atkinson Hyperlegible Next) are under the
 [SIL Open Font License 1.1](LICENSE-FONTS.txt).
 

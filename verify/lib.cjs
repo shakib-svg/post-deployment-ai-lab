@@ -1,4 +1,4 @@
-// Shared helpers for the browser checks. Copyright (c) 2026 Shakib Youssef. MIT License.
+// Shared helpers for the browser checks. Copyright (c) 2026 Shakib Youssef. CC BY-NC 4.0.
 'use strict';
 const path = require('path');
 const { pathToFileURL } = require('url');

@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://shakib-svg.github.io/post-deployment-ai-lab/">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"LearningResource","name":"Post-Deployment AI Lab","description":"Interactive bilingual teaching lab on monitoring medical AI after deployment.","inLanguage":["en","fr"],"isAccessibleForFree":true,"learningResourceType":"interactive simulation","educationalLevel":"university","license":"https://creativecommons.org/licenses/by/4.0/","author":[{"@type":"Person","name":"Shakib Youssef","identifier":"https://orcid.org/0009-0004-6450-2672","affiliation":"Univ Brest, LaTIM, INSERM UMR 1101"},{"@type":"Person","name":"Hussein Harb","identifier":"https://orcid.org/0009-0004-9615-6831","affiliation":"University of California, Davis"}],"url":"https://shakib-svg.github.io/post-deployment-ai-lab/","identifier":"https://doi.org/10.5281/zenodo.25796594"}
+{"@context":"https://schema.org","@type":"LearningResource","name":"Post-Deployment AI Lab","description":"Interactive bilingual teaching lab on monitoring medical AI after deployment.","inLanguage":["en","fr"],"isAccessibleForFree":true,"learningResourceType":"interactive simulation","educationalLevel":"university","license":"https://creativecommons.org/licenses/by-nc/4.0/","author":[{"@type":"Person","name":"Shakib Youssef","identifier":"https://orcid.org/0009-0004-6450-2672","affiliation":"Univ Brest, LaTIM, INSERM UMR 1101"},{"@type":"Person","name":"Hussein Harb","identifier":"https://orcid.org/0009-0004-9615-6831","affiliation":"University of California, Davis"}],"url":"https://shakib-svg.github.io/post-deployment-ai-lab/","identifier":"https://doi.org/10.5281/zenodo.25796594"}
 </script>
 <style>
 /* Atkinson Hyperlegible Next, (c) Braille Institute of America, SIL Open Font License 1.1 (see LICENSE-FONTS.txt). */
@@ -62,12 +62,10 @@ h1{font-weight:750;font-size:clamp(38px,5.2vw,62px);line-height:1.02;letter-spac
 .open{background:var(--act);color:#fff;text-decoration:none;font-weight:650;padding:12px 22px;border-radius:8px}
 .open:hover{background:var(--act2)}
 .dl{font-weight:600;padding:10px 0;text-underline-offset:4px}
-.links{display:flex;flex-wrap:wrap;gap:10px 22px;margin:22px 0 0;font-weight:600}
 .more{background:var(--box2);margin-top:72px;padding:56px 0 60px}
 .more .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 64px}
 .more h2{font-size:27px;line-height:1.15;letter-spacing:-.015em;margin:0 0 14px}
 .more p{margin:0 0 12px;max-width:36em}
-.cite{font-size:15px;background:var(--box);border-radius:10px;padding:14px 16px;margin:6px 0 0;max-width:36em}
 footer{padding:26px 0 44px;font-size:16px;color:var(--soft)}
 footer p{margin:0 0 6px}
 @media (max-width:900px){
@@ -88,7 +86,6 @@ footer p{margin:0 0 6px}
 <div class="intro">
 <h1><span data-l="en">The model went live.<br>Now watch it.</span><span data-l="fr">Le modèle est en service.<br>Surveillez-le.</span></h1>
 <p class="lead"><span data-l="en">A free interactive lab on what happens to a medical AI model after its acceptance test: a new scanner, labels that arrive late, a model that changes its own data, alarms and updates. Ten stations, in English and French. It runs in your browser, with nothing to install.</span><span data-l="fr">Un labo interactif gratuit sur ce qui arrive à un modèle d’IA médicale après son test d’acceptation : un nouveau scanner, des diagnostics qui arrivent tard, un modèle qui modifie ses propres données, des alarmes et des mises à jour. Dix stations, en anglais et en français. Il s’ouvre dans le navigateur, sans rien installer.</span></p>
-<div class="links"><a href="https://github.com/shakib-svg/post-deployment-ai-lab"><span data-l="en">Source code</span><span data-l="fr">Code source</span></a><a href="https://doi.org/10.5281/zenodo.25796594">DOI 10.5281/zenodo.25796594</a></div>
 </div>
 
 <figure class="film">
@@ -144,15 +141,14 @@ footer p{margin:0 0 6px}
 <h2><span data-l="en">How far to trust the numbers</span><span data-l="fr">Jusqu’où croire les chiffres</span></h2>
 <p data-l="en"><b>For education only.</b> Do not use this lab for clinical decisions, or to judge, buy or validate a medical AI product. All data are simulated.</p>
 <p data-l="fr"><b>Pour l’enseignement uniquement.</b> N’utilisez pas ce labo pour des décisions cliniques, ni pour juger, acheter ou valider un produit d’IA médicale. Toutes les données sont simulées.</p>
-<p data-l="en">The model is small enough to be computed exactly. Every number checked in the lab was recomputed with SciPy and scikit-learn in Chromium, Firefox and WebKit; the scripts are in the repository. Regulatory texts change: read the current version.</p>
-<p data-l="fr">Le modèle est assez petit pour être calculé exactement. Chaque valeur vérifiée du labo a été recalculée avec SciPy et scikit-learn dans Chromium, Firefox et WebKit ; les scripts sont dans le dépôt. Les textes réglementaires évoluent : lisez la version en vigueur.</p>
-<p class="cite">Youssef S, Harb H. Post-Deployment AI Lab: an interactive bilingual laboratory on monitoring medical AI after deployment. Zenodo (2026). <a href="https://doi.org/10.5281/zenodo.25796594">doi:10.5281/zenodo.25796594</a></p>
+<p data-l="en">The model is small enough to be computed exactly. Every number checked in the lab was recomputed with SciPy and scikit-learn in Chromium, Firefox and WebKit. Regulatory texts change: read the current version.</p>
+<p data-l="fr">Le modèle est assez petit pour être calculé exactement. Chaque valeur vérifiée du labo a été recalculée avec SciPy et scikit-learn dans Chromium, Firefox et WebKit . Les textes réglementaires évoluent : lisez la version en vigueur.</p>
 </div>
 </div></section>
 
 <div class="wrap"><footer>
-<p data-l="en">Code under the MIT License; text and figures under CC BY 4.0. Not a medical device, and not legal or regulatory advice.</p>
-<p data-l="fr">Code sous licence MIT ; textes et figures sous CC BY 4.0. Ce n’est ni un dispositif médical, ni un avis juridique ou réglementaire.</p>
+<p data-l="en">Free to share and adapt for non-commercial teaching, with credit (<a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>). Not a medical device, and not legal or regulatory advice.</p>
+<p data-l="fr">Partage et adaptation libres pour l’enseignement non commercial, avec mention des auteurs (<a href="https://creativecommons.org/licenses/by-nc/4.0/deed.fr">CC BY-NC 4.0</a>). Ce n’est ni un dispositif médical, ni un avis juridique ou réglementaire.</p>
 </footer></div>
 
 <script>

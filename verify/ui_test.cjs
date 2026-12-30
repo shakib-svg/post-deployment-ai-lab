@@ -1,5 +1,5 @@
 // Interface test: every station, both languages, all modes, every control at its limits.
-// Usage: BR=chromium|firefox|webkit node verify/ui_test.cjs   Copyright (c) 2026 Shakib Youssef. MIT License.
+// Usage: BR=chromium|firefox|webkit node verify/ui_test.cjs   Copyright (c) 2026 Shakib Youssef. CC BY-NC 4.0.
 'use strict';
 const fs = require('fs');
 const path = require('path');

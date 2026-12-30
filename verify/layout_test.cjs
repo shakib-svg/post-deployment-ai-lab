@@ -1,6 +1,6 @@
 // Layout check on phones and tablets: every station, both languages, no horizontal scrolling of the page and
 // no element wider than the screen. Usage: DEVICE='iPhone 13' BR=webkit node verify/layout_test.cjs
-// Copyright (c) 2026 Shakib Youssef. MIT License.
+// Copyright (c) 2026 Shakib Youssef. CC BY-NC 4.0.
 'use strict';
 const fs = require('fs');
 const path = require('path');

@@ -1,4 +1,4 @@
-/* Station 6: a failure hidden in a subgroup. Copyright (c) 2026 Shakib Youssef. MIT License. */
+/* Station 6: a failure hidden in a subgroup. Copyright (c) 2026 Shakib Youssef. CC BY-NC 4.0. */
 (function (G) {
   'use strict';
   const LAB = G.LAB, C = G.PDLCore, L = (en, fr) => ({ en, fr });
