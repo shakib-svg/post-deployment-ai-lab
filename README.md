@@ -129,4 +129,4 @@ médicale après son déploiement (défaillance silencieuse, détection de déri
 tardives, changement de prévalence, sous-groupes, boucles de rétroaction, alarmes CUSUM, mise à jour du modèle,
 gestion des changements). Gratuit, en anglais et en français, un seul fichier HTML qui fonctionne hors ligne.
 Chaque chiffre est soit exact, soit recalculé de façon indépendante ; les tests passent dans Chromium, Firefox
-et WebKit. Auteurs : **Shakib Youssef**, Ing. (Univ Brest, LaTIM, INSERM UMR 1101), avec **Hussein Harb, PhD**.
+et WebKit. Auteurs : **Shakib Youssef, Ing.** (Univ Brest, LaTIM, INSERM UMR 1101), avec **Hussein Harb, PhD**.
