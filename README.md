@@ -117,9 +117,6 @@ You may reuse and adapt the lab, including in paid courses, as long as you credi
 The embedded fonts (IBM Plex Serif and Mono, Atkinson Hyperlegible Next) are under the
 [SIL Open Font License 1.1](LICENSE-FONTS.txt).
 
-The visual design follows [AI Labs](https://github.com/harbhussein/ai-labs) by Hussein Harb, PhD, and is used
-here with his permission.
-
 **For teaching only.** The models are deliberately small and synthetic. This is not a medical device and
 nothing here is legal or regulatory advice; check current regulations with your regulatory affairs team.
 
@@ -132,4 +129,4 @@ médicale après son déploiement (défaillance silencieuse, détection de déri
 tardives, changement de prévalence, sous-groupes, boucles de rétroaction, alarmes CUSUM, mise à jour du modèle,
 gestion des changements). Gratuit, en anglais et en français, un seul fichier HTML qui fonctionne hors ligne.
 Chaque chiffre est soit exact, soit recalculé de façon indépendante ; les tests passent dans Chromium, Firefox
-et WebKit. Auteurs : **Shakib Youssef**, Ing. (Univ Brest, LaTIM, INSERM UMR 1101), avec Hussein Harb, PhD.
+et WebKit. Auteurs : **Shakib Youssef**, Ing. (Univ Brest, LaTIM, INSERM UMR 1101), avec **Hussein Harb, PhD**.
