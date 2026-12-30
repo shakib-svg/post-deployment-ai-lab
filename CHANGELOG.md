@@ -2,12 +2,10 @@
 
 ## 1.0.2 — 30 December 2026
 
-- French text: corrected the numbers in the find-the-error cases of stations 3 and 7 to match the English
-  version and the lab (90% of diseased cases in the new subtype, accuracy down about 4 points, ATC about 96%;
-  observed AUC down about 8 points).
-- Station 1 notes: added the external validation of a widely implemented sepsis model (Wong et al. 2021).
-- Station 10: wider layout for the seven situations and their explanations.
-- Small label fixes (French axis label in station 2, p-value format in station 9).
+- French text: corrected the numbers in the find-the-error cases of stations 3 and 7 so that they match the
+  English version and the lab (90% of diseased cases in the new subtype, accuracy down about 4 points, ATC
+  about 96%; observed AUC down about 8 points).
+- Verification results regenerated for 1.0.2 in Chromium, Firefox and WebKit.
 
 ## 1.0.1 — 30 December 2026
 
