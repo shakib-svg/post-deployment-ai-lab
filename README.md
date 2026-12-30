@@ -49,6 +49,13 @@ The scripts in [`verify/`](verify/) run the real page in three browser engines:
 | All 34 success criteria reachable | yes | yes | yes |
 | Console errors / network requests | 0 / 0 | 0 / 0 | 0 / 0 |
 
+The same checks pass in an installed Google Chrome 159 (`CHANNEL=chrome`), and the interface and layout tests
+([`layout_test.cjs`](verify/layout_test.cjs): nothing wider than the screen) pass in emulations of an
+iPhone SE, iPhone 13, iPad, Pixel 7, Galaxy S9+ and Galaxy Tab S4 (`DEVICE='iPhone SE'`). Emulation is not a
+physical device. [`s8_tradeoff.cjs`](verify/s8_tradeoff.cjs) computes the false-alarm/delay trade-off of
+station 8 over CUSUM thresholds: at the p-chart's false-alarm rate (0.23 per year) the CUSUM tuned for 7%
+detects the rise in a median of 25 days, against 42.
+
 The recomputation covers the shared model (exact metrics against `scipy.stats`), every statistical test
 (KS, MMD, classifier two-sample test, binomial and χ² tails, Wilson intervals), ATC, verification-biased PPV,
 the EM prevalence estimate (against a direct maximum-likelihood fit), AUC and logistic fits (against
@@ -79,9 +86,9 @@ The page is built from the files in [`src/`](src/) with `python3 tools/build.py`
 See [`CITATION.cff`](CITATION.cff) or use:
 
 > Youssef S, Harb H. *Post-Deployment AI Lab: an interactive bilingual laboratory on monitoring medical AI after
-> deployment.* Version 1.0.2, 2026. Zenodo. https://doi.org/10.5281/zenodo.25796594
+> deployment.* Version 1.0.3, 2026. Zenodo. https://doi.org/10.5281/zenodo.25796594
 
-This DOI always points to the latest version; version 1.0.2 alone is https://doi.org/10.5281/zenodo.25797277.
+This DOI always points to the latest version.
 
 ## Licence
 

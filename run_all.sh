@@ -15,5 +15,8 @@ for br in chromium firefox webkit; do
   BR=$br node verify/export.cjs || status=1
   .venv/bin/python verify/check.py "verify/results/export_$br.json" | tail -1 || status=1
 done
+DEVICE="iPhone SE" BR=webkit node verify/layout_test.cjs || status=1
+DEVICE="Pixel 7" BR=chromium node verify/layout_test.cjs || status=1
+node verify/s8_tradeoff.cjs || status=1
 if [ "${SKIP_REFS:-0}" != 1 ]; then .venv/bin/python verify/check_refs.py | tail -1 || status=1; fi
 exit $status

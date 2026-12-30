@@ -4,3 +4,4 @@ __pycache__/
 verify/results/export_*.json
 *.log
 .DS_Store
+verify/results/layout_*/

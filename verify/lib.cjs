@@ -6,12 +6,17 @@ const pw = require('playwright');
 
 const ROOT = path.resolve(__dirname, '..');
 const LAB = pathToFileURL(path.join(ROOT, 'lab', 'post-deployment-ai-lab.html')).href;
-const BROWSER = process.env.BR || 'chromium';
+const ENGINE = process.env.BR || 'chromium';
+// Optional: CHANNEL=chrome or msedge drives the installed Google Chrome or Edge instead of Playwright's
+// Chromium; DEVICE='iPhone 13' (any Playwright device name) emulates a phone or tablet.
+const CHANNEL = process.env.CHANNEL || '';
+const DEVICE = process.env.DEVICE || '';
+const BROWSER = [ENGINE, CHANNEL, DEVICE.replace(/[^A-Za-z0-9]+/g, '-')].filter(Boolean).join('_').toLowerCase();
 
 // Open the lab and record every console error, page error and network request.
 async function open(query) {
-  const browser = await pw[BROWSER].launch();
-  const page = await browser.newPage({ viewport: { width: 1400, height: 1000 } });
+  const browser = await pw[ENGINE].launch(CHANNEL ? { channel: CHANNEL } : {});
+  const page = await browser.newPage(DEVICE ? { ...pw.devices[DEVICE] } : { viewport: { width: 1400, height: 1000 } });
   const log = { errors: [], requests: [] };
   page.on('console', (m) => { if (m.type() === 'error') log.errors.push('console: ' + m.text()); });
   page.on('pageerror', (e) => log.errors.push('page: ' + e.message));

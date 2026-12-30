@@ -1,0 +1,9 @@
+{
+ "browser": "webkit_iphone-13",
+ "version": "1.0.3",
+ "checks": 313,
+ "criteria": 34,
+ "reached": 34,
+ "problems": [],
+ "seconds": 198
+}

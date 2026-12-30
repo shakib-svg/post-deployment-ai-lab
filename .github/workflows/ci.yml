@@ -33,3 +33,6 @@ jobs:
         run: |
           BR=${{ matrix.browser }} node verify/export.cjs
           python verify/check.py verify/results/export_${{ matrix.browser }}.json
+      - name: Layout on a phone
+        if: matrix.browser != 'firefox'
+        run: DEVICE="${{ matrix.browser == 'webkit' && 'iPhone SE' || 'Pixel 7' }}" BR=${{ matrix.browser }} node verify/layout_test.cjs

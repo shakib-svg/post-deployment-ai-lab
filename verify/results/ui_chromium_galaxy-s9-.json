@@ -1,0 +1,9 @@
+{
+ "browser": "chromium_galaxy-s9-",
+ "version": "1.0.3",
+ "checks": 313,
+ "criteria": 34,
+ "reached": 34,
+ "problems": [],
+ "seconds": 57
+}

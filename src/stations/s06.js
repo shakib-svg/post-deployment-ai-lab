@@ -13,7 +13,7 @@
       'Un sous-groupe (par exemple les examens d’une unité mobile) reçoit des images de moindre contraste. Trouvez un réglage où la sensibilité globale bouge à peine alors que le sous-groupe perd 15 points ou plus. Décidez ensuite combien de mois il faut regrouper pour le prouver.'),
     controls: [
       { id: 'f', type: 'range', label: L('Share of studies in the subgroup', 'Part des examens dans le sous-groupe'), min: 0.02, max: 0.5, step: 0.01, value: 0.1, fmt: (x, H) => H.pct(x, 0) },
-      { id: 'a', type: 'range', label: L('Image contrast in the subgroup', 'Contraste des images du sous-groupe'), min: 0.4, max: 1, step: 0.05, value: 0.6 },
+      { id: 'a', type: 'range', label: L('Lesion conspicuity in the subgroup (gain on both features)', 'Visibilité des lésions dans le sous-groupe (gain sur les deux caractéristiques)'), min: 0.4, max: 1, step: 0.05, value: 0.6 },
       { id: 'n', type: 'range', label: L('Studies per month', 'Examens par mois'), min: 200, max: 3000, step: 100, value: 1000 },
       { id: 'k', type: 'range', label: L('Months pooled', 'Mois regroupés'), min: 1, max: 12, step: 1, value: 1 },
       { type: 'button', label: L('New sample', 'Nouvel échantillon'), action: 'resample' }
@@ -67,13 +67,13 @@
       { id: 'proof', text: L('Pool enough months that the whole 95% interval of the subgroup lies below the reference, with a subgroup of at most 10% of studies.', 'Regroupez assez de mois pour que tout l’intervalle à 95 % du sous-groupe soit sous la référence, avec un sous-groupe d’au plus 10 % des examens.'), test: (st, v) => v.f <= 0.1 && st.sub.hi < C.REF.sens }
     ],
     notes: {
-      en: `<p>An average hides structure. If a subgroup makes up a share f of the diseased studies and its sensitivity falls by Δ, the overall sensitivity falls only by f·Δ. A group of 10% that loses 20 points moves the average by 2 points, within the month-to-month noise.</p>
+      en: `<p>An average hides structure. If a subgroup makes up a share f of the diseased studies and its sensitivity falls by Δ, the overall sensitivity falls only by f·Δ. A group of 10% that loses 20 points moves the average by 2 points, within the month-to-month noise. Here the subgroup’s lesions are less conspicuous: both features, contrast and shape irregularity, are multiplied by the gain a, which shrinks the gap between diseased and healthy studies.</p>
 <p>Oakden-Rayner et al. called this <b>hidden stratification</b>: a model can perform well on average and badly on a clinically important subset. Seyyed-Kalantari et al. found that chest X-ray classifiers more often missed disease in under-served groups of patients.</p>
 <p><b>Small groups need wide intervals.</b> With only 10 diseased studies per month in the subgroup, one month cannot tell a sensitivity of 70% from 90%. The Wilson score interval, which behaves well for small counts and proportions near 0 or 1, is</p>
 <span class="eq">(p̂ + z²/2n ± z·√(p̂(1−p̂)/n + z²/4n²)) / (1 + z²/n),  z = 1.96</span>
 <p>Pooling months narrows the interval roughly as 1/√(months), but it also delays the alarm and assumes the subgroup did not change in the meantime.</p>
 <div class="box">The subgroups to monitor must be defined before deployment, from what is known about the model and the site: scanner, site, age, sex, ethnicity, clinical pathway. A monitoring plan that only reports overall figures cannot detect this failure.</div>`,
-      fr: `<p>Une moyenne cache la structure. Si un sous-groupe représente une part f des examens malades et que sa sensibilité baisse de Δ, la sensibilité globale ne baisse que de f·Δ. Un groupe de 10 % qui perd 20 points déplace la moyenne de 2 points, dans le bruit d’un mois à l’autre.</p>
+      fr: `<p>Une moyenne cache la structure. Si un sous-groupe représente une part f des examens malades et que sa sensibilité baisse de Δ, la sensibilité globale ne baisse que de f·Δ. Un groupe de 10 % qui perd 20 points déplace la moyenne de 2 points, dans le bruit d’un mois à l’autre. Ici, les lésions du sous-groupe sont moins visibles : les deux caractéristiques, contraste et irrégularité de forme, sont multipliées par le gain a, ce qui réduit l’écart entre examens malades et sains.</p>
 <p>Oakden-Rayner et al. ont appelé cela la <b>stratification cachée</b> : un modèle peut être bon en moyenne et mauvais sur un sous-ensemble cliniquement important. Seyyed-Kalantari et al. ont montré que des classifieurs de radiographies thoraciques manquaient plus souvent la maladie chez des groupes de patients défavorisés.</p>
 <p><b>Les petits groupes ont des intervalles larges.</b> Avec seulement 10 examens malades par mois dans le sous-groupe, un mois ne permet pas de distinguer une sensibilité de 70 % d’une sensibilité de 90 %. L’intervalle de score de Wilson, qui se comporte bien pour de petits effectifs et des proportions proches de 0 ou 1, vaut</p>
 <span class="eq">(p̂ + z²/2n ± z·√(p̂(1−p̂)/n + z²/4n²)) / (1 + z²/n),  z = 1,96</span>

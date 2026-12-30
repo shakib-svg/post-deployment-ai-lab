@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.3 — 30 December 2026
+
+- Station 4: the notes, sliders and questions now state that the confirmation delay depends on the patient's
+  true status, not on the AI output (cancer confirmed by pathology, absence of cancer only by follow-up), and
+  that cancers missed by both reader and AI are not modelled. No number changes.
+- Station 6: the slider and notes now say that the subgroup gain applies to both features. No number changes.
+- New scripts: `verify/s8_tradeoff.cjs` (false alarms against detection delay over CUSUM thresholds) and
+  `verify/layout_test.cjs` (no content wider than the screen on phones and tablets). The browser checks can
+  now drive an installed Chrome (`CHANNEL=chrome`) and emulate devices (`DEVICE='iPhone 13'`).
+
 ## 1.0.2 — 30 December 2026
 
 - French text: corrected the numbers in the find-the-error cases of stations 3 and 7 so that they match the

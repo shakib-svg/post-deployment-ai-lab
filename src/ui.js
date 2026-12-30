@@ -3,7 +3,7 @@
 (function (G) {
   'use strict';
   const C = G.PDLCore, Plot = G.PDLPlot;
-  const LAB = { stations: [], refs: {}, lang: 'en', mode: 'learn', cur: 0, version: '1.0.2', sync: false };
+  const LAB = { stations: [], refs: {}, lang: 'en', mode: 'learn', cur: 0, version: '1.0.3', sync: false };
   const T = (o) => (o == null ? '' : typeof o === 'string' ? o : (o[LAB.lang] !== undefined ? o[LAB.lang] : o.en));
   const fr = () => LAB.lang === 'fr';
   const num = (x, d) => { if (x === null || x === undefined || !isFinite(x)) return '–'; const s = (+x).toFixed(d === undefined ? 2 : d); return fr() ? s.replace('.', ',').replace('-', '−') : s.replace('-', '−'); };
