@@ -3,7 +3,7 @@
 (function (G) {
   'use strict';
   const C = G.PDLCore, Plot = G.PDLPlot;
-  const LAB = { stations: [], refs: {}, lang: 'en', mode: 'learn', cur: 0, version: '1.0.3', sync: false };
+  const LAB = { stations: [], refs: {}, lang: 'en', mode: 'learn', cur: 0, version: '1.1.0', sync: false };
   const T = (o) => (o == null ? '' : typeof o === 'string' ? o : (o[LAB.lang] !== undefined ? o[LAB.lang] : o.en));
   const fr = () => LAB.lang === 'fr';
   const num = (x, d) => { if (x === null || x === undefined || !isFinite(x)) return '–'; const s = (+x).toFixed(d === undefined ? 2 : d); return fr() ? s.replace('.', ',').replace('-', '−') : s.replace('-', '−'); };
@@ -27,7 +27,12 @@
     'examintro': { en: 'Ten questions drawn at random from the ten stations, 15 minutes. You see the explanations at the end.', fr: 'Dix questions tirées au hasard dans les dix stations, 15 minutes. Les explications s’affichent à la fin.' },
     'again': { en: 'New exam', fr: 'Nouvel examen' }, 'left': { en: 'left', fr: 'restantes' }, 'best': { en: 'Best score', fr: 'Meilleur score' },
     'faultsdone': { en: 'cases solved', fr: 'cas résolus' }, 'menu': { en: 'Stations', fr: 'Stations' },
-    'by': { en: 'By', fr: 'Par' }, 'with': { en: 'with', fr: 'avec' }
+    'by': { en: 'By', fr: 'Par' }, 'with': { en: 'with', fr: 'avec' },
+    'lane': { en: 'Lane', fr: 'Parcours' }, 'passed': { en: 'Passed', fr: 'Réussies' }, 'solved': { en: 'Solved', fr: 'Résolues' },
+    'themeShort': { en: 'Light / dark', fr: 'Clair / sombre' }, 'home': { en: 'Home', fr: 'Accueil' }, 'tryL': { en: 'Try:', fr: 'À essayer :' },
+    'prev': { en: '← Previous', fr: '← Précédente' }, 'next': { en: 'Next →', fr: 'Suivante →' },
+    'passMsg': { en: 'Station passed. Every criterion is green.', fr: 'Station réussie. Tous les critères sont au vert.' },
+    'eduShort': { en: 'For education only, not for clinical use', fr: 'Usage pédagogique, non clinique' }
   };
   const U = (k) => T(UI[k]);
 
@@ -48,11 +53,14 @@
   function shell() {
     const root = $('#app'); root.innerHTML = '';
     const top = el('header', { class: 'top' });
-    top.innerHTML = `<div class="brand"><span class="logo" aria-hidden="true">◎</span><div><div class="name" id="labname">Post-Deployment AI Lab</div><div class="sub" id="sub"></div></div></div>
-      <nav class="modes" role="tablist" aria-label="mode"></nav>
-      <div class="tools"><div class="lang" role="group" aria-label="language"><button data-l="en">EN</button><button data-l="fr">FR</button></div>
-      <button class="icon" id="theme" type="button"></button><button class="icon" id="aboutBtn" type="button"></button>
-      <button class="icon menu" id="menuBtn" type="button" aria-controls="nav" aria-expanded="false">☰</button></div>`;
+    top.innerHTML = `<div class="live"><span class="dot" aria-hidden="true"></span><span id="labname">Post-Deployment AI Lab</span></div>
+      <div class="sc"><span class="sl" id="slSt"></span><span class="sv big" id="sNum"></span></div>
+      <div class="sc sm"><span class="sl" id="slLane"></span><span class="sv" id="sLane"></span></div>
+      <div class="sc"><span class="sl" id="slPass"></span><span class="sv" id="sPass"></span></div>
+      <div class="util"><a class="chip" id="hub" href="../index.html"></a>
+      <span class="modes" role="tablist" aria-label="mode" style="display:contents"></span>
+      <span class="lang" role="group" aria-label="language" style="display:contents"><button class="chip" type="button" data-l="en">EN</button><button class="chip" type="button" data-l="fr">FR</button></span>
+      <button class="chip" id="theme" type="button"></button><button class="chip" id="aboutBtn" type="button"></button></div>`;
     root.appendChild(top);
     const body = el('div', { class: 'body' });
     body.appendChild(el('aside', { class: 'nav', id: 'nav' }));
@@ -61,46 +69,52 @@
     root.appendChild(body);
     root.appendChild(el('footer', { id: 'foot' }));
     for (const m of ['learn', 'fault', 'exam']) {
-      const b = el('button', { role: 'tab', 'data-m': m, type: 'button', onclick: () => setMode(m) }); $('.modes').appendChild(b);
+      const b = el('button', { class: 'chip', role: 'tab', 'data-m': m, type: 'button', onclick: () => setMode(m) }); $('.modes').appendChild(b);
     }
     top.querySelectorAll('.lang button').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.l)));
     $('#theme').addEventListener('click', () => { const h = document.documentElement; h.dataset.theme = h.dataset.theme === 'dark' ? 'light' : 'dark'; redraw(); });
     $('#aboutBtn').addEventListener('click', about);
-    $('#menuBtn').addEventListener('click', () => { const n = $('#nav'); const o = n.classList.toggle('open'); $('#menuBtn').setAttribute('aria-expanded', String(o)); });
     let rt; G.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(redraw, 120); });
   }
   function chrome() {
     document.documentElement.lang = LAB.lang;
     $('#labname').textContent = fr() ? 'Labo de l’IA après mise en service' : 'Post-Deployment AI Lab';
-    $('#sub').textContent = fr() ? 'L’IA médicale après sa mise en service' : 'Medical AI after it goes live';
+    $('#slSt').textContent = U('station'); $('#slLane').textContent = U('lane'); $('#slPass').textContent = U(LAB.mode === 'fault' ? 'solved' : 'passed');
+    $('#hub').textContent = U('home');
     document.querySelectorAll('.modes button').forEach((b) => { b.textContent = U(b.dataset.m); b.setAttribute('aria-selected', String(b.dataset.m === LAB.mode)); });
     document.querySelectorAll('.lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.l === LAB.lang)));
-    $('#theme').textContent = '◐'; $('#theme').title = U('theme'); $('#theme').setAttribute('aria-label', U('theme'));
-    $('#aboutBtn').textContent = 'i'; $('#aboutBtn').title = U('about'); $('#aboutBtn').setAttribute('aria-label', U('about'));
-    $('#menuBtn').setAttribute('aria-label', U('menu'));
+    $('#theme').textContent = U('themeShort'); $('#theme').title = U('theme');
+    $('#aboutBtn').textContent = U('about');
     $('#foot').innerHTML = `<span>${U('by')} <b>Shakib Youssef</b>, ${fr() ? 'Ing.' : 'Eng.'} ${U('with')} Hussein Harb, PhD</span><span>v${LAB.version} · ${fr() ? 'Code MIT, contenu CC BY 4.0' : 'Code MIT, content CC BY 4.0'}</span><span class="edu">${U('edu')}</span>`;
     document.title = fr() ? 'Labo de l’IA après la mise en service' : 'Post-Deployment AI Lab';
   }
   function nav() {
-    const n = $('#nav'); n.innerHTML = `<h2>${U('menu')}</h2>`; let g = null, ol = null;
+    const n = $('#nav'); n.setAttribute('aria-label', U('menu'));
+    n.innerHTML = `<div class="who">Shakib Youssef, ${fr() ? 'Ing.' : 'Eng.'}<br>Hussein Harb, PhD<br>${U('eduShort')}</div>`;
+    const full = (d) => (LAB.mode === 'fault' ? (PROG.fault[d.id] || []).length === d.faults.length : (PROG.crit[d.id] || []).length === d.criteria.length);
+    let g = null, ol = null, lane = null;
     LAB.stations.forEach((d, i) => {
-      if (T(d.group) !== g) { g = T(d.group); n.appendChild(el('div', { class: 'grp' }, esc(g))); ol = el('ol'); n.appendChild(ol); }
-      const done = (PROG.crit[d.id] || []).length, tot = d.criteria.length, fd = (PROG.fault[d.id] || []).length;
-      const badge = LAB.mode === 'fault' ? `${fd}/${d.faults.length}` : `${done}/${tot}`;
-      const full = LAB.mode === 'fault' ? fd === d.faults.length : done === tot;
-      const b = el('button', { type: 'button', class: 'st' + (i === LAB.cur ? ' cur' : '') + (full ? ' full' : ''), 'aria-current': i === LAB.cur ? 'page' : 'false', onclick: () => { go(i); n.classList.remove('open'); } },
-        `<span class="no">${d.n}</span><span class="tt">${esc(T(d.title))}</span><span class="bd" aria-label="${badge}">${full ? '✓' : badge}</span>`);
+      if (T(d.group) !== g) {
+        g = T(d.group); const inG = LAB.stations.filter((x) => T(x.group) === g);
+        lane = el('div', { class: 'lane' }, `<span>${esc(g)}</span><span>${inG.filter(full).length}/${inG.length}</span>`); n.appendChild(lane); ol = el('ol'); n.appendChild(ol);
+      }
+      const ok = full(d);
+      const b = el('button', { type: 'button', class: 'st' + (ok ? ' full' : ''), 'aria-current': i === LAB.cur ? 'page' : 'false', onclick: () => go(i) },
+        `<span class="n">${String(d.n).padStart(2, '0')}</span><span class="tt">${esc(T(d.title))}</span><span class="d" aria-hidden="true"></span><span class="sr">${ok ? U('passed') : ''}</span>`);
       const li = el('li'); li.appendChild(b); ol.appendChild(li);
     });
     n.style.display = LAB.mode === 'exam' ? 'none' : '';
+    const d = LAB.stations[LAB.cur], tot = LAB.stations.length;
+    $('#sNum').textContent = `${String(d.n).padStart(2, '0')} / ${tot}`; $('#sLane').textContent = T(d.group);
+    $('#sPass').textContent = `${LAB.stations.filter(full).length} / ${tot}`;
   }
 
   /* ---------- one station ---------- */
   function station() {
     const d = LAB.stations[LAB.cur], main = $('#main'); main.innerHTML = '';
-    const head = el('div', { class: 'head' }, `<div class="kick">${U('station')} ${d.n} · ${esc(T(d.group))}</div><h1>${esc(T(d.title))}</h1><p class="lede">${T(d.message)}</p>`);
+    const head = el('div', { class: 'head' }, `<div class="tags"><span class="tag mode">${U(LAB.mode)}</span><span class="tag">${esc(T(d.group))}</span></div><h1>${esc(T(d.title))}</h1><p class="idea">${T(d.message)}</p>`);
     main.appendChild(head);
-    if (LAB.mode === 'learn') main.appendChild(el('div', { class: 'task' }, `<b>${U('try')}.</b> ${T(d.task)}`));
+    if (LAB.mode === 'learn') main.appendChild(el('p', { class: 'try' }, `<b>${U('tryL')}</b> ${T(d.task)}`));
     else main.appendChild(faultBox(d));
     const scene = el('div', { class: 'scene', id: 'scene' });
     d.charts.forEach((ch, k) => { const f = el('figure', { class: 'chart' + (ch.wide ? ' wide' : '') }); const cv = el('canvas', { id: 'cv' + k, role: 'img' }); f.appendChild(cv); if (ch.caption) f.appendChild(el('figcaption', null, '')); scene.appendChild(f); });
@@ -108,9 +122,12 @@
     const ctr = el('div', { class: 'controls' + (d.wide ? ' wide' : ''), id: 'controls' }); d.controls.forEach((c) => ctr.appendChild(control(d, c))); main.appendChild(ctr);
     main.appendChild(el('div', { class: 'readouts' + (d.wide ? ' wide' : ''), id: 'readouts', 'aria-live': 'polite' }));
     if (LAB.mode === 'learn') {
-      main.appendChild(el('section', { class: 'crit' }, `<h2>${U('criteria')}</h2><ul id="crit"></ul>`));
-      main.appendChild(quizBox(d));
+      main.appendChild(el('section', { class: 'crit' }, `<h2>${U('criteria')}</h2><ul id="crit"></ul><p class="pass" id="pass" hidden>${U('passMsg')}</p>`));
     }
+    const pn = el('div', { class: 'pn' });
+    pn.appendChild(el('button', { type: 'button', class: 'act ghost', onclick: () => go(LAB.cur - 1) }, U('prev'))).disabled = LAB.cur === 0;
+    pn.appendChild(el('button', { type: 'button', class: 'act ghost', onclick: () => go(LAB.cur + 1) }, U('next'))).disabled = LAB.cur === LAB.stations.length - 1;
+    main.appendChild(pn);
     notes(d); update(true);
   }
   function control(d, c) {
@@ -169,6 +186,7 @@
       const met = metCriteria(d); const prev = new Set(PROG.crit[d.id] || []); let changed = false;
       met.forEach((m, i) => { if (m && !prev.has(d.criteria[i].id)) { prev.add(d.criteria[i].id); changed = true; } });
       if (changed) { PROG.crit[d.id] = Array.from(prev); save(); nav(); }
+      const ps = $('#pass'); if (ps) ps.hidden = !met.every(Boolean);
       const ul = $('#crit'); if (ul) ul.innerHTML = d.criteria.map((c, i) => `<li class="${met[i] ? 'met' : prev.has(c.id) ? 'was' : ''}"><span class="ck" aria-hidden="true">${met[i] ? '●' : prev.has(c.id) ? '◐' : '○'}</span><span>${T(c.text)}</span><span class="sr">${met[i] ? (fr() ? 'atteint' : 'met') : (fr() ? 'non atteint' : 'not met')}</span></li>`).join('');
     }
   }
@@ -176,6 +194,7 @@
   function notes(d) {
     const n = $('#notes'); const refs = (d.refs || []).map((k) => LAB.refs[k]).filter(Boolean);
     n.innerHTML = `<h2>${U('notes')}</h2><div class="nb">${T(d.notes)}</div><h3>${U('refs')}</h3><ol class="refs">${refs.map((r) => `<li>${r.text}${r.doi ? ` <a href="https://doi.org/${r.doi}" rel="noopener" target="_blank">doi:${r.doi}</a>` : ''}${r.url ? ` <a href="${r.url}" rel="noopener" target="_blank">${r.urlText || 'link'}</a>` : ''}</li>`).join('')}</ol>`;
+    if (LAB.mode === 'learn') n.appendChild(quizBox(d));
     n.style.display = LAB.mode === 'exam' ? 'none' : '';
   }
   function quizBox(d) {
@@ -221,7 +240,7 @@
   function exam() {
     const main = $('#main'); main.innerHTML = ''; $('#notes').style.display = 'none'; $('#nav').style.display = 'none';
     if (!EX || EX.done === undefined) {
-      main.innerHTML = `<div class="head"><h1>${U('exam')}</h1><p class="lede">${U('examintro')}</p>${PROG.best !== null ? `<p>${U('best')}: ${PROG.best}/10</p>` : ''}</div>`;
+      main.innerHTML = `<div class="head"><h1>${U('exam')}</h1><p class="idea">${U('examintro')}</p>${PROG.best !== null ? `<p>${U('best')}: ${PROG.best}/10</p>` : ''}</div>`;
       main.appendChild(el('button', { type: 'button', class: 'act big', id: 'examStart', onclick: () => { startExam(); exam(); } }, U('start'))); return;
     }
     const left = Math.max(0, EX.end - Date.now());
@@ -274,6 +293,7 @@
     if (q.get('mode')) LAB.mode = q.get('mode');
     const s = q.get('station'); if (s) { const i = LAB.stations.findIndex((d) => d.id === s || String(d.n) === s); if (i >= 0) LAB.cur = i; }
     shell(); render();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(redraw); // the canvas needs the embedded fonts
   };
 
   /* ---------- programmatic interface, used by the automated tests ---------- */

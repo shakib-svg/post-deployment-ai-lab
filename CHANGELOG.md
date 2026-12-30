@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.0 — not released yet
+
+- New look, shared with AI Labs by Hussein Harb (with his permission): IBM Plex Serif and Mono, a top strip
+  with the station, lane and number of stations passed, a dark stage for the plots in both themes, criteria
+  with green dots, the quiz in the notes column, and Previous / Next buttons. The fonts are embedded, so the
+  page still works offline. No number, text or behaviour of the stations changes.
+- New home page in the style of the AI Labs home page, with films of stations 1, 4 and 8.
+- Animated GIFs in the README, recorded from the lab with `tools/record_films.cjs` and `tools/make_films.py`.
+- The version comment at the top of the built page now matches the lab version.
+
 ## 1.0.3 — 30 December 2026
 
 - Station 4: the notes, sliders and questions now state that the confirmation delay depends on the patient's

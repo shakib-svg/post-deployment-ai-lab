@@ -2,7 +2,7 @@
    Copyright (c) 2026 Shakib Youssef. MIT License. */
 (function (G) {
   'use strict';
-  function css(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || '#888'; }
+  function css(name) { return getComputedStyle(document.querySelector('.chart') || document.documentElement).getPropertyValue(name).trim() || '#888'; }
   function niceStep(span, n) {
     const raw = span / Math.max(1, n), p = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / p;
     return (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * p;
@@ -22,7 +22,7 @@
       const c = canvas.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0);
       this.c = c; this.W = w; this.H = h; this.canvas = canvas;
       this.m = Object.assign({ l: 52, r: 14, t: 26, b: 40 }, opt.margin || {});
-      this.font = '12px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
+      this.font = '11.5px "IBM Plex Mono", ui-monospace, Menlo, monospace';
       c.clearRect(0, 0, w, h);
       this.col = { ink: css('--ink'), muted: css('--muted'), grid: css('--grid'), bg: css('--panel') };
       this.legendItems = [];
@@ -112,11 +112,11 @@
       c.fillStyle = o.color || this.col.ink; c.textAlign = o.align || 'center'; c.textBaseline = o.base || 'middle';
       c.fillText(s, (o.px ? x : this.X(x)) + (o.dx || 0), (o.px ? y : this.Y(y)) + (o.dy || 0)); c.restore(); return this;
     }
-    legend(pos) {
+    legend(pos, yFrac) { // yFrac: optional distance from the top of the plot, as a fraction of its height
       const c = this.c, items = this.legendItems; if (!items.length) return this;
       c.save(); c.font = this.font; c.globalAlpha = 1; c.setLineDash([]);
       const wmax = Math.max.apply(null, items.map((i) => c.measureText(i.label).width)) + 30, lh = 16;
-      const x = pos === 'left' ? this.m.l + 6 : this.m.l + this.pw - wmax - 6, y = this.m.t + 6;
+      const x = pos === 'left' ? this.m.l + 6 : this.m.l + this.pw - wmax - 6, y = this.m.t + 6 + (yFrac || 0) * this.ph;
       c.fillStyle = this.col.bg; c.globalAlpha = 0.86; c.fillRect(x - 4, y - 3, wmax + 6, items.length * lh + 4); c.globalAlpha = 1;
       items.forEach((it, i) => {
         const yy = y + i * lh + 7; c.strokeStyle = c.fillStyle = it.color || this.col.ink;

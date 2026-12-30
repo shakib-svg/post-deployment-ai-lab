@@ -12,14 +12,14 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 OUT = ROOT / "lab" / "post-deployment-ai-lab.html"
-VERSION = "1.0.2"
+VERSION = "1.1.0"
 
 ORDER = ["core.js", "charts.js", "ui.js", "refs.js"] + \
     sorted(p.relative_to(SRC).as_posix() for p in (SRC / "stations").glob("s*.js")) + ["boot.js"]
 
 
 def build() -> str:
-    css = (SRC / "style.css").read_text(encoding="utf-8")
+    css = "\n".join((SRC / n).read_text(encoding="utf-8") for n in ("fonts.css", "style.css"))
     js = "\n".join((SRC / name).read_text(encoding="utf-8") for name in ORDER)
     js = js.replace("</script", "<\\/script")
     html = (SRC / "shell.html").read_text(encoding="utf-8")
