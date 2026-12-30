@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this lab, please cite it as below."
 type: software
 title: "Post-Deployment AI Lab: an interactive bilingual laboratory on monitoring medical AI after deployment"
-version: "1.0.1"
+version: "1.0.2"
 date-released: "2026-12-30"
 doi: "10.5281/zenodo.25796594"
 identifiers:

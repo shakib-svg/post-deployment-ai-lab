@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Post-Deployment AI Lab, version 1.0.1
+  Post-Deployment AI Lab, version 1.0.2
   Copyright (c) 2026 Shakib Youssef. Code: MIT License. Text and figures: CC BY 4.0.
   One self-contained file: no external resources, no network requests, works offline.
   Source: https://github.com/shakib-svg/post-deployment-ai-lab
@@ -605,7 +605,7 @@ dialog.about h2 { margin-top: 0; }
 (function (G) {
   'use strict';
   const C = G.PDLCore, Plot = G.PDLPlot;
-  const LAB = { stations: [], refs: {}, lang: 'en', mode: 'learn', cur: 0, version: '1.0.1', sync: false };
+  const LAB = { stations: [], refs: {}, lang: 'en', mode: 'learn', cur: 0, version: '1.0.2', sync: false };
   const T = (o) => (o == null ? '' : typeof o === 'string' ? o : (o[LAB.lang] !== undefined ? o[LAB.lang] : o.en));
   const fr = () => LAB.lang === 'fr';
   const num = (x, d) => { if (x === null || x === undefined || !isFinite(x)) return '–'; const s = (+x).toFixed(d === undefined ? 2 : d); return fr() ? s.replace('.', ',').replace('-', '−') : s.replace('-', '−'); };
@@ -1342,9 +1342,9 @@ dialog.about h2 { margin-top: 0; }
     ],
     faults: [
       { set: { type: 'subtype', s: 1, n: 2000 },
-        report: L('“Our label-free estimate (ATC) predicts an accuracy of about 96% this month, even higher than at the acceptance test. No need to wait for the pathology results.”', '« Notre estimation sans étiquettes (ATC) prédit une exactitude d’environ 95 % ce mois-ci, comme au test d’acceptation. Inutile d’attendre les résultats d’anatomopathologie. »'),
+        report: L('“Our label-free estimate (ATC) predicts an accuracy of about 96% this month, even higher than at the acceptance test. No need to wait for the pathology results.”', '« Notre estimation sans étiquettes (ATC) prédit une exactitude d’environ 96 % ce mois-ci, encore plus qu’au test d’acceptation. Inutile d’attendre les résultats d’anatomopathologie. »'),
         options: [L('Right: ATC is a validated method.', 'Exact : ATC est une méthode validée.'), L('ATC assumes the model is unsure where it is wrong; a new subtype that looks benign breaks that assumption.', 'ATC suppose que le modèle doute là où il se trompe ; un nouveau sous-type qui paraît bénin brise cette hypothèse.'), L('ATC always underestimates accuracy.', 'ATC sous-estime toujours l’exactitude.'), L('The month is too short.', 'Le mois est trop court.')], answer: 1,
-        why: L('Here 90% of the diseased cases belong to a new subtype. The true accuracy fell by about 4 points, to 89%, but the model is confident on those cases, so ATC sees nothing.', 'Ici 60 % des malades appartiennent à un nouveau sous-type. L’exactitude réelle a baissé d’environ 5 points, mais le modèle est confiant sur ces cas : ATC ne voit rien.') }
+        why: L('Here 90% of the diseased cases belong to a new subtype. The true accuracy fell by about 4 points, to 89%, but the model is confident on those cases, so ATC sees nothing.', 'Ici 90 % des malades appartiennent à un nouveau sous-type. L’exactitude réelle a baissé d’environ 4 points, à 89 %, mais le modèle est confiant sur ces cas : ATC ne voit rien.') }
     ],
     export(st, v) { return { values: v, src: { p: Array.from(st.src.p), y: Array.from(st.src.y) }, tgt: { p: Array.from(st.tgt.p), y: Array.from(st.tgt.y) }, aS: st.aS, aT: st.aT, t: st.t, atc: st.atc, ac: st.ac, doc: st.doc }; }
   });
@@ -1799,7 +1799,7 @@ dialog.about h2 { margin-top: 0; }
     ],
     faults: [
       { set: { c: 0.9, e: 0.7, h: 0, N: 10000, retrain: false },
-        report: L('“The observed AUC has fallen by about 8 points since go-live. The model has drifted and must be retrained on this year’s outcomes.”', '« L’AUC observée a baissé d’environ 10 points depuis la mise en service. Le modèle a dérivé et doit être réentraîné sur les événements de cette année. »'),
+        report: L('“The observed AUC has fallen by about 8 points since go-live. The model has drifted and must be retrained on this year’s outcomes.”', '« L’AUC observée a baissé d’environ 8 points depuis la mise en service. Le modèle a dérivé et doit être réentraîné sur les événements de cette année. »'),
         options: [L('Right: an 8-point fall is drift.', 'Exact : une baisse de 8 points, c’est une dérive.'), L('The fall can be caused by the alerts themselves preventing events; retraining on these outcomes would cut alerts and remove the benefit.', 'La baisse peut venir des alertes elles-mêmes, qui évitent des événements ; réentraîner sur ces événements réduirait les alertes et supprimerait le bénéfice.'), L('The AUC should be replaced by accuracy.', 'Il faut remplacer l’AUC par l’exactitude.'), L('A fall of 8 points is within noise.', 'Une baisse de 8 points est dans le bruit.')], answer: 1,
         why: L('Nothing has drifted here: 90% of alerts are acted upon and 70% of those events are prevented. A holdout would show the true AUC of 0.93.', 'Rien n’a dérivé ici : 90 % des alertes sont suivies et 70 % de ces événements sont évités. Un groupe témoin montrerait l’AUC vraie de 0,93.') }
     ],

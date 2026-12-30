@@ -101,7 +101,7 @@
     ],
     faults: [
       { set: { c: 0.9, e: 0.7, h: 0, N: 10000, retrain: false },
-        report: L('“The observed AUC has fallen by about 8 points since go-live. The model has drifted and must be retrained on this year’s outcomes.”', '« L’AUC observée a baissé d’environ 10 points depuis la mise en service. Le modèle a dérivé et doit être réentraîné sur les événements de cette année. »'),
+        report: L('“The observed AUC has fallen by about 8 points since go-live. The model has drifted and must be retrained on this year’s outcomes.”', '« L’AUC observée a baissé d’environ 8 points depuis la mise en service. Le modèle a dérivé et doit être réentraîné sur les événements de cette année. »'),
         options: [L('Right: an 8-point fall is drift.', 'Exact : une baisse de 8 points, c’est une dérive.'), L('The fall can be caused by the alerts themselves preventing events; retraining on these outcomes would cut alerts and remove the benefit.', 'La baisse peut venir des alertes elles-mêmes, qui évitent des événements ; réentraîner sur ces événements réduirait les alertes et supprimerait le bénéfice.'), L('The AUC should be replaced by accuracy.', 'Il faut remplacer l’AUC par l’exactitude.'), L('A fall of 8 points is within noise.', 'Une baisse de 8 points est dans le bruit.')], answer: 1,
         why: L('Nothing has drifted here: 90% of alerts are acted upon and 70% of those events are prevented. A holdout would show the true AUC of 0.93.', 'Rien n’a dérivé ici : 90 % des alertes sont suivies et 70 % de ces événements sont évités. Un groupe témoin montrerait l’AUC vraie de 0,93.') }
     ],

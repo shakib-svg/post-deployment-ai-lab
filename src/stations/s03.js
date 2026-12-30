@@ -108,9 +108,9 @@
     ],
     faults: [
       { set: { type: 'subtype', s: 1, n: 2000 },
-        report: L('“Our label-free estimate (ATC) predicts an accuracy of about 96% this month, even higher than at the acceptance test. No need to wait for the pathology results.”', '« Notre estimation sans étiquettes (ATC) prédit une exactitude d’environ 95 % ce mois-ci, comme au test d’acceptation. Inutile d’attendre les résultats d’anatomopathologie. »'),
+        report: L('“Our label-free estimate (ATC) predicts an accuracy of about 96% this month, even higher than at the acceptance test. No need to wait for the pathology results.”', '« Notre estimation sans étiquettes (ATC) prédit une exactitude d’environ 96 % ce mois-ci, encore plus qu’au test d’acceptation. Inutile d’attendre les résultats d’anatomopathologie. »'),
         options: [L('Right: ATC is a validated method.', 'Exact : ATC est une méthode validée.'), L('ATC assumes the model is unsure where it is wrong; a new subtype that looks benign breaks that assumption.', 'ATC suppose que le modèle doute là où il se trompe ; un nouveau sous-type qui paraît bénin brise cette hypothèse.'), L('ATC always underestimates accuracy.', 'ATC sous-estime toujours l’exactitude.'), L('The month is too short.', 'Le mois est trop court.')], answer: 1,
-        why: L('Here 90% of the diseased cases belong to a new subtype. The true accuracy fell by about 4 points, to 89%, but the model is confident on those cases, so ATC sees nothing.', 'Ici 60 % des malades appartiennent à un nouveau sous-type. L’exactitude réelle a baissé d’environ 5 points, mais le modèle est confiant sur ces cas : ATC ne voit rien.') }
+        why: L('Here 90% of the diseased cases belong to a new subtype. The true accuracy fell by about 4 points, to 89%, but the model is confident on those cases, so ATC sees nothing.', 'Ici 90 % des malades appartiennent à un nouveau sous-type. L’exactitude réelle a baissé d’environ 4 points, à 89 %, mais le modèle est confiant sur ces cas : ATC ne voit rien.') }
     ],
     export(st, v) { return { values: v, src: { p: Array.from(st.src.p), y: Array.from(st.src.y) }, tgt: { p: Array.from(st.tgt.p), y: Array.from(st.tgt.y) }, aS: st.aS, aT: st.aT, t: st.t, atc: st.atc, ac: st.ac, doc: st.doc }; }
   });
