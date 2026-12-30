@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post-Deployment AI Lab — medical AI after it goes live</title>
+<meta name="description" content="A free, interactive and bilingual (English/French) teaching lab on what happens to a medical AI model after deployment: silent failure, drift detection without labels, delayed labels, prevalence change, hidden subgroups, feedback loops, CUSUM alarms, model updating and change control.">
+<meta name="author" content="Shakib Youssef; Hussein Harb">
+<meta name="keywords" content="medical AI, post-market surveillance, dataset shift, drift detection, model monitoring, calibration, CUSUM, predetermined change control plan, AI Act, medical physics education, radiology education">
+<meta property="og:title" content="Post-Deployment AI Lab">
+<meta property="og:description" content="Ten interactive stations on monitoring medical AI after it goes live. Free, in English and French, runs offline in a browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shakib-svg.github.io/post-deployment-ai-lab/">
+<meta property="og:image" content="https://shakib-svg.github.io/post-deployment-ai-lab/assets/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://shakib-svg.github.io/post-deployment-ai-lab/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Post-Deployment AI Lab","description":"Interactive bilingual teaching lab on monitoring medical AI after deployment.","inLanguage":["en","fr"],"isAccessibleForFree":true,"learningResourceType":"interactive simulation","educationalLevel":"university","license":"https://creativecommons.org/licenses/by/4.0/","author":[{"@type":"Person","name":"Shakib Youssef","identifier":"https://orcid.org/0009-0004-6450-2672","affiliation":"Univ Brest, LaTIM, INSERM UMR 1101"},{"@type":"Person","name":"Hussein Harb","identifier":"https://orcid.org/0009-0004-9615-6831","affiliation":"University of California, Davis"}],"url":"https://shakib-svg.github.io/post-deployment-ai-lab/"}
+</script>
+<style>
+:root { --ink: #14202b; --muted: #55636f; --line: #d9e0e6; --bg: #f6f8fa; --panel: #fff; --acc: #0d8a78; --acc2: #d55e00; }
+@media (prefers-color-scheme: dark) { :root { --ink: #e6edf3; --muted: #9aa7b2; --line: #2b3640; --bg: #0f161c; --panel: #162028; --acc: #3cc6ae; --acc2: #f08a3c; } }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+a { color: var(--acc); }
+header { background: #14202b; color: #fff; padding: 48px 20px 40px; }
+.wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+header h1 { margin: 0 0 6px; font-size: clamp(28px, 4vw, 42px); line-height: 1.15; }
+header p { margin: 0; font-size: 19px; color: #cfd8df; max-width: 760px; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.btn { display: inline-block; padding: 12px 20px; border-radius: 8px; background: #3cc6ae; color: #08231e; font-weight: 700; text-decoration: none; }
+.btn.alt { background: transparent; color: #fff; border: 1px solid #5b6b78; }
+main { padding: 34px 0 10px; }
+section { margin: 0 0 34px; }
+h2 { font-size: 23px; margin: 0 0 12px; }
+.shot { width: 100%; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 28px rgba(0,0,0,.12); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.card b { display: block; margin-bottom: 4px; }
+.card span { color: var(--muted); font-size: 14.5px; }
+.n { display: inline-block; min-width: 26px; height: 26px; border-radius: 13px; background: var(--acc); color: #fff; text-align: center; font-weight: 700; font-size: 14px; line-height: 26px; margin-right: 6px; }
+.fr { color: var(--muted); }
+pre { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; overflow-x: auto; font-size: 13.5px; }
+ul.facts { padding-left: 20px; } ul.facts li { margin: 4px 0; }
+footer { border-top: 1px solid var(--line); padding: 22px 0 40px; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Post-Deployment AI Lab</h1>
+    <p>What happens to a medical AI model after it goes live, in ten interactive stations. Free, in English and French, and it runs offline in your browser.</p>
+    <p class="fr" style="color:#9fb0bc;margin-top:8px" lang="fr">Labo de l’IA après la mise en service : dix stations interactives, gratuites, en anglais et en français.</p>
+    <div class="cta">
+      <a class="btn" href="lab/post-deployment-ai-lab.html?lang=en">Open the lab</a>
+      <a class="btn" href="lab/post-deployment-ai-lab.html?lang=fr" lang="fr">Ouvrir le labo</a>
+      <a class="btn alt" href="https://github.com/shakib-svg/post-deployment-ai-lab">Source code</a>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section>
+    <img class="shot" src="assets/preview.png" alt="Station 1 of the lab: after a scanner change, sensitivity falls by about 15 points while the share of flagged studies stays the same." width="1440" height="900">
+  </section>
+
+  <section>
+    <h2>Why this lab</h2>
+    <p>Most teaching on medical AI stops at the acceptance test. Yet models meet new scanners, new patients and new clinical pathways, and the evidence about their performance arrives late and biased. Regulators now require post-market monitoring of AI medical devices, but students and staff rarely get to <i>try</i> it. In each station you change a setting, watch a small model and its monitoring respond, and work towards explicit success criteria. Every number shown is either exact or recomputed independently with SciPy and scikit-learn.</p>
+  </section>
+
+  <section>
+    <h2>The ten stations</h2>
+    <div class="grid">
+      <div class="card"><b><span class="n">1</span>A new scanner, and nobody notices</b><span>Sensitivity falls while the dashboard stays green; an input monitor may or may not catch it.</span></div>
+      <div class="card"><b><span class="n">2</span>Detecting drift without labels</b><span>KS tests, a kernel test (MMD) and a domain classifier: power and false alarms.</span></div>
+      <div class="card"><b><span class="n">3</span>Estimating accuracy before the labels arrive</b><span>Mean confidence, DOC and ATC: when each is right, and when all are blind.</span></div>
+      <div class="card"><b><span class="n">4</span>Labels that arrive late</b><span>Follow-up delays, asymmetric confirmation and verification bias in the measured PPV.</span></div>
+      <div class="card"><b><span class="n">5</span>When the prevalence changes</b><span>Predictive values, calibration, and estimating the new prevalence without labels.</span></div>
+      <div class="card"><b><span class="n">6</span>A failure hidden in a subgroup</b><span>Hidden stratification, Wilson intervals, and how many months to pool.</span></div>
+      <div class="card"><b><span class="n">7</span>A model that changes its own data</b><span>Effective alerts make the model look worse; holdouts and the trap of naive retraining.</span></div>
+      <div class="card"><b><span class="n">8</span>Alarms that are fast but not trigger-happy</b><span>Bernoulli CUSUM against a weekly p-chart: false alarms per year and detection delay.</span></div>
+      <div class="card"><b><span class="n">9</span>Recalibrate, revise or leave alone?</b><span>Model updating chosen by a closed test, checked on an independent test set.</span></div>
+      <div class="card"><b><span class="n">10</span>Who decides when the model changes?</b><span>Change control plans, substantial modifications, local checks and vigilance.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Three ways to use it</h2>
+    <ul class="facts">
+      <li><b>Learn</b>: tasks, live readouts, success criteria, bench notes with equations and sources, and questions with explained answers.</li>
+      <li><b>Find the error</b>: each station opens with a plausible but wrong conclusion from a monitoring report; name the fault.</li>
+      <li><b>Exam</b>: ten questions drawn from the whole lab, timed, with feedback.</li>
+    </ul>
+    <p>One HTML file of about 240 kB, no installation, no tracking, no network requests. Download it and it works offline. Tested in Chromium, Firefox and WebKit (the engine of Safari).</p>
+  </section>
+
+  <section>
+    <h2>Cite</h2>
+    <pre>Youssef S, Harb H. Post-Deployment AI Lab: an interactive bilingual laboratory on monitoring
+medical AI after deployment. Version 1.0.0 (2026). https://github.com/shakib-svg/post-deployment-ai-lab</pre>
+    <p>A <code>CITATION.cff</code> file is provided in the repository.</p>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    By <b>Shakib Youssef</b>, Eng. (Univ Brest, LaTIM, INSERM UMR 1101) with Hussein Harb, PhD (University of California, Davis).
+    Code under the MIT License; text and figures under CC BY 4.0. For teaching only: not a medical device and not legal or regulatory advice.
+  </div>
+</footer>
+</body>
+</html>

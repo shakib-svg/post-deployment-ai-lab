@@ -1,0 +1,393 @@
+{
+ "browser": "webkit",
+ "version": "1.0.0",
+ "passed": 55,
+ "total": 55,
+ "results": [
+  {
+   "name": "model intercept = Bayes posterior for N(0,I) vs N(mu1,I)",
+   "maxdiff": 0.0,
+   "tol": 1e-12,
+   "rel": false,
+   "ok": true
+  },
+  {
+   "name": "threshold for 90% sensitivity",
+   "maxdiff": 0.0,
+   "tol": 1e-09,
+   "rel": false,
+   "ok": true
+  },
+  {
+   "name": "normal CDF (absolute)",
+   "maxdiff": 1.1102230246251565e-16,
+   "tol": 1e-08,
+   "rel": false,
+   "ok": true
+  },
+  {
+   "name": "normal quantile",
+   "maxdiff": 2.4598752486361906e-11,
+   "tol": 1e-08,
+   "rel": true,
+   "ok": true
+  },
+  {
+   "name": "chi-square upper tail",
+   "maxdiff": 2.63448656058847e-15,
+   "tol": 1e-10,
+   "rel": true,
+   "ok": true
+  },
+  {
+   "name": "binomial P(X >= k)",
+   "maxdiff": 2.0464277370164906e-13,
+   "tol": 1e-10,
+   "rel": true,
+   "ok": true
+  },
+  {
+   "name": "Wilson 95% interval",
+   "maxdiff": 1.1102230246251565e-16,
+   "tol": 1e-09,
+   "rel": false,
+   "ok": true
+  },
+  {
+   "name": "exact metrics, condition 0 (sens, spec, flag, PPV, NPV, AUC)",
+   "maxdiff": 0.0,
+   "tol": 1e-08,
+   "rel": false,
+   "ok": true
+  },
+  {
+   "name": "mean predicted probability, condition 0",
+   "maxdiff": 2.7755575615628914e-17,
+   "tol": 1e-08,
+   "rel": false,
+   "ok": true
+  },
+  {
+   "name": "exact metrics, condition 1 (sens, spec, flag, PPV, NPV, AUC)",
+   "maxdiff": 0.0,
+   "tol": 1e-08,
+   "rel": false,
+   "ok": true
+  },
+  {
+   "name": "mean predicted probability, condition 1",
+   "maxdiff": 5.551115123125783e-17,
+   "tol": 1e-08,
+   "rel": false,
+   "ok": true
+  },
+  {
+   "name": "exact metrics, condition 2 (sens, spec, flag, PPV, NPV, AUC)",
+   "maxdiff": 1.1102230246251565e-16,
+   "tol": 1e-08,
+   "rel": false,
+   "ok": true
+  },
+  {
+   "name": "mean predicted probability, condition 2",
+   "maxdiff": 0.0,
+   "tol": 1e-08,
+   "rel": false,
+   "ok": true
+  },
+  {
+   "name": "exact metrics, condition 3 (sens, spec, flag, PPV, NPV, AUC)",
+   "maxdiff": 0.0,
+   "tol": 1e-08,
+   "rel": false,
+   "ok": true
+  },
+  {
+   "name": "mean predicted probability, condition 3",
+   "maxdiff": 5.551115123125783e-17,
+   "tol": 1e-08,
+   "rel": false,
+   "ok": true
+  },
+  {
+   "name": "exact metrics, condition 4 (sens, spec, flag, PPV, NPV, AUC)",
+   "maxdiff": 5.551115123125783e-16,
+   "tol": 1e-08,
+   "rel": false,
+   "ok": true
+  },
+  {
+   "name": "mean predicted probability, condition 4",
+   "maxdiff": 1.3877787807814457e-17,
+   "tol": 1e-08,
+   "rel": false,
+   "ok": true
+  },
+  {
+   "name": "exact metrics, condition 5 (sens, spec, flag, PPV, NPV, AUC)",
+   "maxdiff": 1.1102230246251565e-16,
+   "tol": 1e-08,
+   "rel": false,
+   "ok": true
+  },
+  {
+   "name": "mean predicted probability, condition 5",
+   "maxdiff": 2.7755575615628914e-17,
+   "tol": 1e-08,
+   "rel": false,
+   "ok": true
+  },
+  {
+   "name": "s1 KS statistic, month of the change",
+   "maxdiff": 0.0,
+   "tol": 1e-12,
+   "rel": false,
+   "ok": true
+  },
+  {
+   "name": "s1 KS p-value (Stephens asymptotic)",
+   "maxdiff": 0.0,
+   "tol": 1e-09,
+   "rel": false,
+   "ok": true
+  },
+  {
+   "name": "s2 KS statistic on score",
+   "maxdiff": 0.0,
+   "tol": 1e-12,
+   "rel": false,
+   "ok": true
+  },
+  {
+   "name": "s2 KS statistic on x1",
+   "maxdiff": 0.0,
+   "tol": 1e-12,
+   "rel": false,
+   "ok": true
+  },
+  {
+   "name": "s2 KS statistic on x2",
+   "maxdiff": 5.551115123125783e-17,
+   "tol": 1e-12,
+   "rel": false,
+   "ok": true
+  },
+  {
+   "name": "s2 MMD kernel width (median heuristic)",
+   "maxdiff": 0.0,
+   "tol": 1e-09,
+   "rel": true,
+   "ok": true
+  },
+  {
+   "name": "s2 MMD^2 unbiased statistic",
+   "maxdiff": 3.108624468950438e-14,
+   "tol": 1e-10,
+   "rel": false,
+   "ok": true
+  },
+  {
+   "name": "s2 domain classifier coefficients vs scikit-learn",
+   "maxdiff": 6.3424101526265986e-09,
+   "tol": 1e-05,
+   "rel": false,
+   "ok": true
+  },
+  {
+   "name": "s2 domain classifier correct test predictions",
+   "maxdiff": 0.0,
+   "tol": 0,
+   "rel": false,
+   "ok": true
+  },
+  {
+   "name": "s2 domain classifier binomial p-value",
+   "maxdiff": 1.3518273952152652e-13,
+   "tol": 1e-09,
+   "rel": true,
+   "ok": true
+  },
+  {
+   "name": "s3 accuracy (source, target)",
+   "maxdiff": 0.0,
+   "tol": 1e-12,
+   "rel": false,
+   "ok": true
+  },
+  {
+   "name": "s3 ATC threshold",
+   "maxdiff": 0.0,
+   "tol": 1e-12,
+   "rel": false,
+   "ok": true
+  },
+  {
+   "name": "s3 ATC, AC and DOC estimates",
+   "maxdiff": 1.1102230246251565e-15,
+   "tol": 1e-12,
+   "rel": false,
+   "ok": true
+  },
+  {
+   "name": "s4 pooled measured sensitivity and specificity since the drift",
+   "maxdiff": 0.0,
+   "tol": 1e-12,
+   "rel": false,
+   "ok": true
+  },
+  {
+   "name": "s4 measured PPV per month (verification-biased)",
+   "maxdiff": 0.0,
+   "tol": 1e-12,
+   "rel": false,
+   "ok": true
+  },
+  {
+   "name": "s5 prevalence estimated without labels (EM vs direct MLE)",
+   "maxdiff": 4.64253951948379e-09,
+   "tol": 1e-06,
+   "rel": false,
+   "ok": true
+  },
+  {
+   "name": "s5 calibration error before and after correction",
+   "maxdiff": 5.898059818321144e-17,
+   "tol": 1e-09,
+   "rel": false,
+   "ok": true
+  },
+  {
+   "name": "s6 Wilson interval, sub",
+   "maxdiff": 0.0,
+   "tol": 1e-09,
+   "rel": false,
+   "ok": true
+  },
+  {
+   "name": "s6 Wilson interval, rest",
+   "maxdiff": 1.1102230246251565e-16,
+   "tol": 1e-09,
+   "rel": false,
+   "ok": true
+  },
+  {
+   "name": "s6 Wilson interval, all",
+   "maxdiff": 1.1102230246251565e-16,
+   "tol": 1e-09,
+   "rel": false,
+   "ok": true
+  },
+  {
+   "name": "s7 true, observed and holdout AUC vs scikit-learn",
+   "maxdiff": 1.1102230246251565e-16,
+   "tol": 1e-12,
+   "rel": false,
+   "ok": true
+  },
+  {
+   "name": "s7 naive retraining coefficients vs scikit-learn",
+   "maxdiff": 6.2211826801217285e-09,
+   "tol": 1e-05,
+   "rel": false,
+   "ok": true
+  },
+  {
+   "name": "s8 CUSUM false alarms per year: simulation vs Markov chain (in SE)",
+   "maxdiff": 0.06321926571968595,
+   "tol": 3,
+   "rel": false,
+   "ok": true
+  },
+  {
+   "name": "s8 p-chart limit",
+   "maxdiff": 0.0,
+   "tol": 1e-12,
+   "rel": false,
+   "ok": true
+  },
+  {
+   "name": "s8 p-chart false alarms per year: simulation vs binomial (in SE)",
+   "maxdiff": 1.6812188676072701,
+   "tol": 3,
+   "rel": false,
+   "ok": true
+  },
+  {
+   "name": "s9 slope: log-likelihoods of M0..M3 (M3 has a 1e-4 ridge)",
+   "maxdiff": 4.120437324672821e-10,
+   "tol": 0.001,
+   "rel": false,
+   "ok": true
+  },
+  {
+   "name": "s9 slope: coefficients of M1 and M2",
+   "maxdiff": 1.1470824290427117e-11,
+   "tol": 1e-05,
+   "rel": false,
+   "ok": true
+  },
+  {
+   "name": "s9 slope: closed-test p-values",
+   "maxdiff": 6.082327300117215e-10,
+   "tol": 0.0001,
+   "rel": true,
+   "ok": true
+  },
+  {
+   "name": "s9 slope: model chosen by the closed test",
+   "maxdiff": 0.0,
+   "tol": 0,
+   "rel": false,
+   "ok": true
+  },
+  {
+   "name": "s9 slope: test log-loss, Brier, calibration intercept/slope, AUC",
+   "maxdiff": 2.500766260737919e-11,
+   "tol": 0.0001,
+   "rel": false,
+   "ok": true
+  },
+  {
+   "name": "s9 concept: log-likelihoods of M0..M3 (M3 has a 1e-4 ridge)",
+   "maxdiff": 3.368541001691483e-10,
+   "tol": 0.001,
+   "rel": false,
+   "ok": true
+  },
+  {
+   "name": "s9 concept: coefficients of M1 and M2",
+   "maxdiff": 1.3931911180264933e-11,
+   "tol": 1e-05,
+   "rel": false,
+   "ok": true
+  },
+  {
+   "name": "s9 concept: closed-test p-values",
+   "maxdiff": 3.403705140510401e-10,
+   "tol": 0.0001,
+   "rel": true,
+   "ok": true
+  },
+  {
+   "name": "s9 concept: model chosen by the closed test",
+   "maxdiff": 0.0,
+   "tol": 0,
+   "rel": false,
+   "ok": true
+  },
+  {
+   "name": "s9 concept: test log-loss, Brier, calibration intercept/slope, AUC",
+   "maxdiff": 3.623901179139466e-11,
+   "tol": 0.0001,
+   "rel": false,
+   "ok": true
+  },
+  {
+   "name": "no console errors and no network requests",
+   "maxdiff": 0.0,
+   "tol": 0,
+   "rel": false,
+   "ok": true
+  }
+ ]
+}

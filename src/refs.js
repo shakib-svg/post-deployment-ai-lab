@@ -1,0 +1,46 @@
+/* Post-Deployment AI Lab: references. Every DOI below was checked against Crossref or DataCite
+   (verify/check_refs.py repeats the check). Copyright (c) 2026 Shakib Youssef. MIT License. */
+(function (G) {
+  'use strict';
+  const R = (k, text, doi, url, urlText) => G.LAB.ref(k, { text, doi, url, urlText });
+  R('koch2024', 'Koch LM, Baumgartner CF, Berens P. Distribution shift detection for the postmarket surveillance of medical AI algorithms: a retrospective simulation study. <i>npj Digit Med</i> 2024;7:120.', '10.1038/s41746-024-01085-w');
+  R('finlayson2021', 'Finlayson SG, Subbaswamy A, Singh K, et al. The clinician and dataset shift in artificial intelligence. <i>N Engl J Med</i> 2021;385:283–286.', '10.1056/NEJMc2104626');
+  R('wong2021', 'Wong A, Otles E, Donnelly JP, et al. External validation of a widely implemented proprietary sepsis prediction model in hospitalized patients. <i>JAMA Intern Med</i> 2021;181:1065–1070.', '10.1001/jamainternmed.2021.2626');
+  R('zech2018', 'Zech JR, Badgeley MA, Liu M, et al. Variable generalization performance of a deep learning model to detect pneumonia in chest radiographs: a cross-sectional study. <i>PLoS Med</i> 2018;15:e1002683.', '10.1371/journal.pmed.1002683');
+  R('sahiner2023', 'Sahiner B, Chen W, Samala RK, Petrick N. Data drift in medical machine learning: implications and potential remedies. <i>Br J Radiol</i> 2023;96:20220878.', '10.1259/bjr.20220878');
+  R('morenotorres2012', 'Moreno-Torres JG, Raeder T, Alaiz-Rodríguez R, Chawla NV, Herrera F. A unifying view on dataset shift in classification. <i>Pattern Recognit</i> 2012;45:521–530.', '10.1016/j.patcog.2011.06.019');
+  R('rabanser2019', 'Rabanser S, Günnemann S, Lipton ZC. Failing loudly: an empirical study of methods for detecting dataset shift. <i>Adv Neural Inf Process Syst</i> 32 (2019).', '10.48550/arXiv.1810.11953');
+  R('gretton2012', 'Gretton A, Borgwardt KM, Rasch MJ, Schölkopf B, Smola A. A kernel two-sample test. <i>J Mach Learn Res</i> 2012;13:723–773.', null, 'https://jmlr.org/papers/v13/gretton12a.html', 'JMLR');
+  R('lopezpaz2017', 'Lopez-Paz D, Oquab M. Revisiting classifier two-sample tests. <i>Proc ICLR</i> (2017).', '10.48550/arXiv.1610.06545');
+  R('massey1951', 'Massey FJ. The Kolmogorov–Smirnov test for goodness of fit. <i>J Am Stat Assoc</i> 1951;46:68–78.', '10.1080/01621459.1951.10500769');
+  R('garg2022', 'Garg S, Balakrishnan S, Lipton ZC, Neyshabur B, Sedghi H. Leveraging unlabeled data to predict out-of-distribution performance. <i>Proc ICLR</i> (2022).', '10.48550/arXiv.2201.04234');
+  R('guo2017', 'Guo C, Pleiss G, Sun Y, Weinberger KQ. On calibration of modern neural networks. <i>Proc ICML</i>, PMLR 70:1321–1330 (2017).', '10.48550/arXiv.1706.04599');
+  R('begg1983', 'Begg CB, Greenes RA. Assessment of diagnostic tests when disease verification is subject to selection bias. <i>Biometrics</i> 1983;39:207–215.', '10.2307/2530820');
+  R('davis2022', 'Davis SE, Walsh CG, Matheny ME. Open questions and research gaps for monitoring and updating AI-enabled tools in clinical settings. <i>Front Digit Health</i> 2022;4:958284.', '10.3389/fdgth.2022.958284');
+  R('feng2022', 'Feng J, Phillips RV, Malenica I, et al. Clinical artificial intelligence quality improvement: towards continual monitoring and updating of AI algorithms in healthcare. <i>npj Digit Med</i> 2022;5:66.', '10.1038/s41746-022-00611-y');
+  R('saerens2002', 'Saerens M, Latinne P, Decaestecker C. Adjusting the outputs of a classifier to new a priori probabilities: a simple procedure. <i>Neural Comput</i> 2002;14:21–41.', '10.1162/089976602753284446');
+  R('lipton2018', 'Lipton ZC, Wang Y-X, Smola A. Detecting and correcting for label shift with black box predictors. <i>Proc ICML</i>, PMLR 80 (2018).', '10.48550/arXiv.1802.03916');
+  R('davis2017', 'Davis SE, Lasko TA, Chen G, Siew ED, Matheny ME. Calibration drift in regression and machine learning models for acute kidney injury. <i>J Am Med Inform Assoc</i> 2017;24:1052–1061.', '10.1093/jamia/ocx030');
+  R('vancalster2019', 'Van Calster B, McLernon DJ, van Smeden M, Wynants L, Steyerberg EW. Calibration: the Achilles heel of predictive analytics. <i>BMC Med</i> 2019;17:230.', '10.1186/s12916-019-1466-7');
+  R('oakden2020', 'Oakden-Rayner L, Dunnmon J, Carneiro G, Ré C. Hidden stratification causes clinically meaningful failures in machine learning for medical imaging. <i>Proc ACM CHIL</i> 2020:151–159.', '10.1145/3368555.3384468');
+  R('seyyed2021', 'Seyyed-Kalantari L, Zhang H, McDermott MBA, Chen IY, Ghassemi M. Underdiagnosis bias of artificial intelligence algorithms applied to chest radiographs in under-served patient populations. <i>Nat Med</i> 2021;27:2176–2182.', '10.1038/s41591-021-01595-0');
+  R('wilson1927', 'Wilson EB. Probable inference, the law of succession, and statistical inference. <i>J Am Stat Assoc</i> 1927;22:209–212.', '10.1080/01621459.1927.10502953');
+  R('lenert2019', 'Lenert MC, Matheny ME, Walsh CG. Prognostic models will be victims of their own success, unless… <i>J Am Med Inform Assoc</i> 2019;26:1645–1650.', '10.1093/jamia/ocz145');
+  R('perdomo2020', 'Perdomo JC, Zrnic T, Mendler-Dünner C, Hardt M. Performative prediction. <i>Proc ICML</i>, PMLR 119 (2020).', '10.48550/arXiv.2002.06673');
+  R('feng2024a', 'Feng J, Gossmann A, Pennello GA, Petrick N, Sahiner B, Pirracchio R. Monitoring machine learning-based risk prediction algorithms in the presence of performativity. <i>Proc AISTATS</i>, PMLR 238:919–927 (2024).', null, 'https://proceedings.mlr.press/v238/feng24b.html', 'PMLR');
+  R('feng2024b', 'Feng J, Subbaswamy A, Gossmann A, et al. Designing monitoring strategies for deployed machine learning algorithms: navigating performativity through a causal lens. <i>Proc CLeaR</i>, PMLR 236:587–608 (2024).', '10.48550/arXiv.2311.11463');
+  R('page1954', 'Page ES. Continuous inspection schemes. <i>Biometrika</i> 1954;41:100–115.', '10.1093/biomet/41.1-2.100');
+  R('reynolds1999', 'Reynolds MR, Stoumbos ZG. A CUSUM chart for monitoring a proportion when inspecting continuously. <i>J Qual Technol</i> 1999;31:87–108.', '10.1080/00224065.1999.11979900');
+  R('steiner2000', 'Steiner SH, Cook RJ, Farewell VT, Treasure T. Monitoring surgical performance using risk-adjusted cumulative sum charts. <i>Biostatistics</i> 2000;1:441–452.', '10.1093/biostatistics/1.4.441');
+  R('brook1972', 'Brook D, Evans DA. An approach to the probability distribution of cusum run length. <i>Biometrika</i> 1972;59:539–549.', '10.1093/biomet/59.3.539');
+  R('vergouwe2017', 'Vergouwe Y, Nieboer D, Oostenbrink R, et al. A closed testing procedure to select an appropriate method for updating prediction models. <i>Stat Med</i> 2017;36:4529–4539.', '10.1002/sim.7179');
+  R('janssen2008', 'Janssen KJM, Moons KGM, Kalkman CJ, Grobbee DE, Vergouwe Y. Updating methods improved the performance of a clinical prediction model in new patients. <i>J Clin Epidemiol</i> 2008;61:76–86.', '10.1016/j.jclinepi.2007.04.018');
+  R('cox1958', 'Cox DR. Two further applications of a model for binary regression. <i>Biometrika</i> 1958;45:562–565.', '10.1093/biomet/45.3-4.562');
+  R('steyerberg2010', 'Steyerberg EW, Vickers AJ, Cook NR, et al. Assessing the performance of prediction models: a framework for traditional and novel measures. <i>Epidemiology</i> 2010;21:128–138.', '10.1097/EDE.0b013e3181c30fb2');
+  R('fda2024', 'US Food and Drug Administration. Marketing submission recommendations for a predetermined change control plan for artificial intelligence-enabled device software functions. Final guidance announced in the Federal Register on 4 December 2024 (document 2024-28361); the FDA page lists a revision dated August 2025.', null, 'https://www.fda.gov/regulatory-information/search-fda-guidance-documents/marketing-submission-recommendations-predetermined-change-control-plan-artificial', 'FDA');
+  R('aiact2024', 'Regulation (EU) 2024/1689 of the European Parliament and of the Council (Artificial Intelligence Act). <i>Official Journal of the European Union</i> L, 12 July 2024. Articles 3(23), 26, 43(4), 72 and 73.', null, 'http://data.europa.eu/eli/reg/2024/1689/oj', 'EUR-Lex');
+  R('mdr2017', 'Regulation (EU) 2017/745 on medical devices (MDR). <i>Official Journal of the European Union</i> L 117, 5 May 2017. Articles 83–92 (post-market surveillance and vigilance).', null, 'http://data.europa.eu/eli/reg/2017/745/oj', 'EUR-Lex');
+  R('cuocolo2025', 'Cuocolo R, Bernardini D, Pinto dos Santos D, et al. AI medical device post-market surveillance regulations: consensus recommendations by the European Society of Radiology. <i>Insights Imaging</i> 2025;16:275.', '10.1186/s13244-025-02146-8');
+  R('syailendra2026', 'Syailendra EA. Drift isn’t a bug, it’s the work: post-deployment surveillance for clinical artificial intelligence. <i>BMJ Digit Health AI</i> 2026;2:e000111.', '10.1136/bmjdh-2026-000111');
+  R('collins2024', 'Collins GS, Moons KGM, Dhiman P, et al. TRIPOD+AI statement: updated guidance for reporting clinical prediction models that use regression or machine learning methods. <i>BMJ</i> 2024;385:e078378.', '10.1136/bmj-2023-078378');
+})(typeof globalThis !== 'undefined' ? globalThis : this);

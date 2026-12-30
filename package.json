@@ -1,0 +1,16 @@
+{
+  "name": "post-deployment-ai-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Verification scripts for the Post-Deployment AI Lab",
+  "license": "MIT",
+  "author": "Shakib Youssef",
+  "scripts": {
+    "build": "python3 tools/build.py",
+    "test:ui": "node verify/ui_test.cjs",
+    "export": "node verify/export.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.49.1"
+  }
+}
