@@ -11,7 +11,7 @@ Free, bilingual (English / French), one self-contained HTML file that runs offli
 
 *Station 1: the new scanner lowers contrast. Sensitivity (orange) falls by about 15 points, yet the share of flagged studies (blue) barely moves.*
 
-By **Shakib Youssef**, Eng. (Univ Brest, LaTIM, INSERM UMR 1101) with **Hussein Harb**, PhD (University of California, Davis).
+By **Shakib Youssef, Eng.** (Univ Brest, LaTIM, INSERM UMR 1101) with **Hussein Harb, PhD** (University of California, Davis).
 
 ## Why
 
