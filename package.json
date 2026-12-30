@@ -1,6 +1,6 @@
 {
   "name": "post-deployment-ai-lab",
-  "version": "1.0.3",
+  "version": "1.1.0",
   "private": true,
   "description": "Verification scripts for the Post-Deployment AI Lab",
   "license": "MIT",

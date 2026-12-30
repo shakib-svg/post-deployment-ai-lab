@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.1.0 — not released yet
+## 1.1.0 — 30 December 2026
 
 - New look, shared with AI Labs by Hussein Harb (with his permission): IBM Plex Serif and Mono, a top strip
   with the station, lane and number of stations passed, a dark stage for the plots in both themes, criteria
