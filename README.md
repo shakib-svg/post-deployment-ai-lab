@@ -16,10 +16,6 @@ By Shakib Youssef, Eng. and Hussein Harb, PhD
 
 Each station has a task, live readouts, success criteria, bench notes with the theory and the sources, and a quiz. There is also a find-the-error mode and an exam mode, and your progress stays in your browser.
 
-## Use it offline
-
-Download `lab/post-deployment-ai-lab.html` and open it in a browser. The whole lab is in that one file.
-
 ## Files
 
 - `index.html`: the home page, with its films in `films/`

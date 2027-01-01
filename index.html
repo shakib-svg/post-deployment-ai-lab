@@ -8,7 +8,7 @@
 <meta name="author" content="Shakib Youssef; Hussein Harb">
 <meta name="keywords" content="medical AI, post-market surveillance, dataset shift, drift detection, model monitoring, calibration, CUSUM, predetermined change control plan, AI Act, medical physics education, radiology education">
 <meta property="og:title" content="Post-Deployment AI Lab">
-<meta property="og:description" content="Ten interactive stations on monitoring medical AI after it goes live. Free, in English and French, runs offline in a browser.">
+<meta property="og:description" content="Ten interactive stations on monitoring medical AI after it goes live. Free, in English and French, runs in a browser.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://shakib-svg.github.io/post-deployment-ai-lab/">
 <meta property="og:image" content="https://shakib-svg.github.io/post-deployment-ai-lab/films/silent-failure_en.jpg">
@@ -61,7 +61,6 @@ h1{font-weight:750;font-size:clamp(38px,5.2vw,62px);line-height:1.02;letter-spac
 .go{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
 .open{background:var(--act);color:#fff;text-decoration:none;font-weight:650;padding:12px 22px;border-radius:8px}
 .open:hover{background:var(--act2)}
-.dl{font-weight:600;padding:10px 0;text-underline-offset:4px}
 .more{background:var(--box2);margin-top:72px;padding:56px 0 60px}
 .more .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 64px}
 .more h2{font-size:27px;line-height:1.15;letter-spacing:-.015em;margin:0 0 14px}
@@ -104,7 +103,7 @@ footer p{margin:0 0 6px}
 <p data-l="en">A new scanner, a new kernel or a new population changes what the model sees. Find out what you can detect with the images alone.</p><p data-l="fr">Un nouveau scanner, un nouveau noyau ou une nouvelle population change ce que voit le modèle. Découvrez ce que l’on peut détecter avec les seules images.</p>
 <ol data-l="en"><li>A new scanner, and nobody notices</li><li>Detecting drift without labels: KS tests, a kernel test and a domain classifier</li><li>Estimating accuracy before the labels arrive</li></ol>
 <ol data-l="fr"><li>Un nouveau scanner, et personne ne s’en aperçoit</li><li>Détecter une dérive sans étiquettes : tests KS, test à noyau et classifieur de domaine</li><li>Estimer l’exactitude avant l’arrivée des étiquettes</li></ol>
-<div class="go"><a class="open" href="lab/post-deployment-ai-lab.html?station=s1"><span data-l="en">Open the lab</span><span data-l="fr">Ouvrir le labo</span></a><a class="dl" href="lab/post-deployment-ai-lab.html" download><span data-l="en">Download for offline use</span><span data-l="fr">Télécharger (hors ligne)</span></a></div>
+<div class="go"><a class="open" href="lab/post-deployment-ai-lab.html?station=s1"><span data-l="en">Open the lab</span><span data-l="fr">Ouvrir le labo</span></a></div>
 </div></section>
 
 <section class="lab" id="p2" data-film="late-labels" data-st="s4">
@@ -113,7 +112,7 @@ footer p{margin:0 0 6px}
 <p data-l="en">Confirmed diagnoses arrive late, more for some patients than for others. Measure performance without fooling yourself.</p><p data-l="fr">Les diagnostics confirmés arrivent tard, et plus tard pour certains patients que pour d’autres. Mesurez la performance sans vous tromper.</p>
 <ol data-l="en" start="4"><li>Labels that arrive late, and verification bias</li><li>When the prevalence changes</li><li>A failure hidden in a subgroup</li></ol>
 <ol data-l="fr" start="4"><li>Des étiquettes qui arrivent tard, et le biais de vérification</li><li>Quand la prévalence change</li><li>Une défaillance cachée dans un sous-groupe</li></ol>
-<div class="go"><a class="open" href="lab/post-deployment-ai-lab.html?station=s4"><span data-l="en">Open the lab</span><span data-l="fr">Ouvrir le labo</span></a><a class="dl" href="lab/post-deployment-ai-lab.html" download><span data-l="en">Download for offline use</span><span data-l="fr">Télécharger (hors ligne)</span></a></div>
+<div class="go"><a class="open" href="lab/post-deployment-ai-lab.html?station=s4"><span data-l="en">Open the lab</span><span data-l="fr">Ouvrir le labo</span></a></div>
 </div></section>
 
 <section class="lab" id="p3" data-film="cusum-threshold" data-st="s8">
@@ -122,7 +121,7 @@ footer p{margin:0 0 6px}
 <p data-l="en">A model that works changes its own data. Choose an alarm rule, decide how to update the model, and who must approve the change.</p><p data-l="fr">Un modèle qui fonctionne modifie ses propres données. Choisissez une règle d’alarme, décidez comment mettre le modèle à jour, et qui doit valider la modification.</p>
 <ol data-l="en" start="7"><li>A model that changes its own data</li><li>Alarms that are fast but not trigger-happy: CUSUM against a p-chart</li><li>Recalibrate, revise or leave alone?</li><li>Who decides when the model changes?</li></ol>
 <ol data-l="fr" start="7"><li>Un modèle qui modifie ses propres données</li><li>Des alarmes rapides mais pas trop nerveuses : CUSUM contre carte p</li><li>Recalibrer, réviser ou ne rien faire ?</li><li>Qui décide quand le modèle change ?</li></ol>
-<div class="go"><a class="open" href="lab/post-deployment-ai-lab.html?station=s8"><span data-l="en">Open the lab</span><span data-l="fr">Ouvrir le labo</span></a><a class="dl" href="lab/post-deployment-ai-lab.html" download><span data-l="en">Download for offline use</span><span data-l="fr">Télécharger (hors ligne)</span></a></div>
+<div class="go"><a class="open" href="lab/post-deployment-ai-lab.html?station=s8"><span data-l="en">Open the lab</span><span data-l="fr">Ouvrir le labo</span></a></div>
 </div></section>
 
 </div>
@@ -178,7 +177,7 @@ footer p{margin:0 0 6px}
   function setLang(l) {
     lang = l; html.lang = l; $('lang').textContent = l === 'fr' ? 'English' : 'Français'; $('lang').lang = l === 'fr' ? 'en' : 'fr';
     document.title = l === 'fr' ? 'Labo de l’IA après la mise en service' : 'Post-Deployment AI Lab — medical AI after it goes live';
-    document.querySelectorAll('a[href^="lab/"]').forEach(function (a) { var u = a.getAttribute('href').split('?'); var p = new URLSearchParams(u[1] || ''); if (!a.hasAttribute('download')) { p.set('lang', l); a.setAttribute('href', u[0] + '?' + p.toString()); } });
+    document.querySelectorAll('a[href^="lab/"]').forEach(function (a) { var u = a.getAttribute('href').split('?'); var p = new URLSearchParams(u[1] || ''); p.set('lang', l); a.setAttribute('href', u[0] + '?' + p.toString()); });
     film();
   }
   document.querySelectorAll('.lab h2 button').forEach(function (b) {
